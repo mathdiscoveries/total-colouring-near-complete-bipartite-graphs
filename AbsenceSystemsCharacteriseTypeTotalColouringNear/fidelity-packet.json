@@ -1,0 +1,741 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "b",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "a_pos",
+              "type": "0 < a"
+            },
+            {
+              "binder": "explicit",
+              "name": "b_pos",
+              "type": "0 < b"
+            },
+            {
+              "binder": "explicit",
+              "name": "adj",
+              "type": "Fin a → Fin b → Prop"
+            }
+          ],
+          "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.mk",
+          "type": "(a b : ℕ) → 0 < a → 0 < b → (Fin a → Fin b → Prop) → AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "a",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.a",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "b",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.b",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "a_pos",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.a_pos",
+          "type": "0 < a"
+        },
+        {
+          "binder": "explicit",
+          "name": "b_pos",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.b_pos",
+          "type": "0 < b"
+        },
+        {
+          "binder": "explicit",
+          "name": "adj",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.adj",
+          "type": "Fin a → Fin b → Prop"
+        }
+      ],
+      "kind": "structure",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.Balanced",
+      "type": "(G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) → {q : ℕ} → (G.V → Finset (Fin q)) → Prop",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) {q : ℕ} (P : G.V → Finset (Fin q)) =>\n  ∀ (c : Fin q), G.a - G.absentA P c = G.b - G.absentB P c"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap",
+      "type": "ℕ → ℕ → AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop",
+      "value": "fun (n₀ h : ℕ) (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  G.NearComplete ∧ G.a = G.b ∧ n₀ ≤ G.a ∧ G.maxDeg + h = G.a"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.HasAbsenceSystem",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  ∃ (P : G.V → Finset (Fin (G.maxDeg + 1))) (f : G.V → Fin (G.maxDeg + 1)),\n    (∀ (v : G.V), (P v).card = G.maxDeg + 1 - G.deg v) ∧\n      (∀ (u v : G.V), G.graph.Adj u v → f u ≠ f v) ∧ (∀ (v : G.V), f v ∈ P v) ∧ G.Balanced P"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.HasMissingDigraph",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  ∃ (R : Digraph (Fin G.b)),\n    (∀ (y : Fin G.b), ¬R.Adj y y) ∧\n      ∀ (y : Fin G.b),\n        {z : Fin G.b | R.Adj y z}.ncard = {x : Fin G.a | ¬G.adj x y}.ncard ∧\n          {z : Fin G.b | R.Adj z y}.ncard = {x : Fin G.a | ¬G.adj x y}.ncard"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.IsCountingBound",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → ℕ → Prop",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) (k : ℕ) =>\n  IsLeast {k : ℕ | ∀ (j : ℕ), G.degreeCount j ≤ k.choose j} k"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.N",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → ℕ",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) => max G.a G.b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.NearComplete",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  (∀ (x : Fin G.a), (1 - 1 / 100000) * ↑G.b ≤ ↑(G.deg (Sum.inl x))) ∧\n    ∀ (y : Fin G.b), (1 - 1 / 100000) * ↑G.a ≤ ↑(G.deg (Sum.inr y))",
+      "value_typed": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  (∀ (x : Fin G.a), (1 - 1 / 100000) * (↑G.b : ℚ) ≤ (↑(G.deg (Sum.inl x)) : ℚ)) ∧\n    ∀ (y : Fin G.b), (1 - 1 / 100000) * (↑G.a : ℚ) ≤ (↑(G.deg (Sum.inr y)) : ℚ)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "deg_ge",
+              "type": "∀ (v : G.V), 99 / 100 * ↑G.N ≤ ↑(G.deg v)",
+              "type_typed": "∀ (v : G.V), 99 / 100 * (↑G.N : ℚ) ≤ (↑(G.deg v) : ℚ)"
+            },
+            {
+              "binder": "explicit",
+              "name": "maxDeg_le",
+              "type": "G.maxDeg ≤ q"
+            },
+            {
+              "binder": "explicit",
+              "name": "le_N",
+              "type": "↑q ≤ 101 / 100 * ↑G.N",
+              "type_typed": "(↑q : ℚ) ≤ 101 / 100 * (↑G.N : ℚ)"
+            },
+            {
+              "binder": "explicit",
+              "name": "card_eq",
+              "type": "∀ (v : G.V), (P v).card = q - G.deg v"
+            },
+            {
+              "binder": "explicit",
+              "name": "balanced",
+              "type": "G.Balanced P"
+            },
+            {
+              "binder": "explicit",
+              "name": "exceptions",
+              "type": "∃ (X : Finset (Fin q)), ↑X.card ≤ ↑G.N / 1000 ∧ (∀ c ∉ X, ↑(G.absentA P c) ≤ ↑G.N / 70 ∧ ↑(G.absentB P c) ≤ ↑G.N / 70) ∧ ∀ c ∈ X, G.a - G.absentA P c = 0 ∨ ↑G.N / 20 ≤ ↑(G.a - G.absentA P c)",
+              "type_typed": "∃ (X : Finset (Fin q)), (↑X.card : ℚ) ≤ (↑G.N : ℚ) / 1000 ∧ (∀ c ∉ X, (↑(G.absentA P c) : ℚ) ≤ (↑G.N : ℚ) / 70 ∧ (↑(G.absentB P c) : ℚ) ≤ (↑G.N : ℚ) / 70) ∧ ∀ c ∈ X, G.a - G.absentA P c = 0 ∨ (↑G.N : ℚ) / 20 ≤ (↑(G.a - G.absentA P c) : ℚ)"
+            }
+          ],
+          "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.mk",
+          "type": "∀ {G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph} {q : ℕ} {P : G.V → Finset (Fin q)},\n  (∀ (v : G.V), 99 / 100 * ↑G.N ≤ ↑(G.deg v)) →\n    G.maxDeg ≤ q →\n      ↑q ≤ 101 / 100 * ↑G.N →\n        (∀ (v : G.V), (P v).card = q - G.deg v) →\n          G.Balanced P →\n            (∃ (X : Finset (Fin q)),\n                ↑X.card ≤ ↑G.N / 1000 ∧\n                  (∀ c ∉ X, ↑(G.absentA P c) ≤ ↑G.N / 70 ∧ ↑(G.absentB P c) ≤ ↑G.N / 70) ∧\n                    ∀ c ∈ X, G.a - G.absentA P c = 0 ∨ ↑G.N / 20 ≤ ↑(G.a - G.absentA P c)) →\n              G.PaletteHypotheses q P"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "deg_ge",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.deg_ge",
+          "type": "∀ (v : G.V), 99 / 100 * ↑G.N ≤ ↑(G.deg v)",
+          "type_typed": "∀ (v : G.V), 99 / 100 * (↑G.N : ℚ) ≤ (↑(G.deg v) : ℚ)"
+        },
+        {
+          "binder": "explicit",
+          "name": "maxDeg_le",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.maxDeg_le",
+          "type": "G.maxDeg ≤ q"
+        },
+        {
+          "binder": "explicit",
+          "name": "le_N",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.le_N",
+          "type": "↑q ≤ 101 / 100 * ↑G.N",
+          "type_typed": "(↑q : ℚ) ≤ 101 / 100 * (↑G.N : ℚ)"
+        },
+        {
+          "binder": "explicit",
+          "name": "card_eq",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.card_eq",
+          "type": "∀ (v : G.V), (P v).card = q - G.deg v"
+        },
+        {
+          "binder": "explicit",
+          "name": "balanced",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.balanced",
+          "type": "G.Balanced P"
+        },
+        {
+          "binder": "explicit",
+          "name": "exceptions",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.exceptions",
+          "type": "∃ (X : Finset (Fin q)), ↑X.card ≤ ↑G.N / 1000 ∧ (∀ c ∉ X, ↑(G.absentA P c) ≤ ↑G.N / 70 ∧ ↑(G.absentB P c) ≤ ↑G.N / 70) ∧ ∀ c ∈ X, G.a - G.absentA P c = 0 ∨ ↑G.N / 20 ≤ ↑(G.a - G.absentA P c)",
+          "type_typed": "∃ (X : Finset (Fin q)), (↑X.card : ℚ) ≤ (↑G.N : ℚ) / 1000 ∧ (∀ c ∉ X, (↑(G.absentA P c) : ℚ) ≤ (↑G.N : ℚ) / 70 ∧ (↑(G.absentB P c) : ℚ) ≤ (↑G.N : ℚ) / 70) ∧ ∀ c ∈ X, G.a - G.absentA P c = 0 ∨ (↑G.N : ℚ) / 20 ≤ (↑(G.a - G.absentA P c) : ℚ)"
+        }
+      ],
+      "kind": "structure",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses",
+      "type": "(G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) → (q : ℕ) → (G.V → Finset (Fin q)) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.RealisesAbsences",
+      "type": "(G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) → (q : ℕ) → (G.V → Finset (Fin q)) → Prop",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) (q : ℕ) (P : G.V → Finset (Fin q)) =>\n  ∃ (g : ↑G.graph.edgeSet → Fin q),\n    AbsenceSystemsCharacteriseTypeTotalColouringNear.IsProperEdgeColouring G.graph g ∧\n      ∀ (v : G.V) (c : Fin q), c ∈ P v ↔ c ∉ AbsenceSystemsCharacteriseTypeTotalColouringNear.seen G.graph g v",
+      "value_typed": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) (q : ℕ) (P : G.V → Finset (Fin q)) =>\n  ∃ (g : (↑G.graph.edgeSet : Type) → Fin q),\n    AbsenceSystemsCharacteriseTypeTotalColouringNear.IsProperEdgeColouring G.graph g ∧\n      ∀ (v : G.V) (c : Fin q), c ∈ P v ↔ c ∉ AbsenceSystemsCharacteriseTypeTotalColouringNear.seen G.graph g v"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.RegularComplement",
+      "type": "ℕ → ℝ → AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop",
+      "value": "fun (n₀ : ℕ) (t : ℝ) (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  G.NearComplete ∧ G.a = G.b ∧ n₀ ≤ G.a ∧ ∃ (k : ℕ), (∀ (v : G.compl.V), G.compl.deg v = k) ∧ ↑k ≤ ↑G.a ^ t",
+      "value_typed": "fun (n₀ : ℕ) (t : ℝ) (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  G.NearComplete ∧ G.a = G.b ∧ n₀ ≤ G.a ∧ ∃ (k : ℕ), (∀ (v : G.compl.V), G.compl.deg v = k) ∧ (↑k : ℝ) ≤ (↑G.a : ℝ) ^ t"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapOne",
+      "type": "ℕ → AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop",
+      "value": "fun (n₀ : ℕ) (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap n₀ 1 G ∧\n    (∀ (v : G.compl.V) (c : G.compl.graph.Walk v v), c.IsCycle → 10 ≤ c.length) ∧\n      {v : G.compl.V | 3 < G.compl.deg v}.ncard ≤ 2"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapTwo",
+      "type": "ℕ → AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop",
+      "value": "fun (n₀ : ℕ) (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapOne n₀ G ∧\n    {v : G.compl.V | 3 < G.compl.deg v}.ncard = 2"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn",
+      "type": "(K : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop) →\n  { G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph // K G } → Prop",
+      "value": "fun (K : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop)\n    (G : { G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph // K G }) =>\n  (↑G).chi = (↑G).maxDeg + 1",
+      "value_typed": "fun (K : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop)\n    (G : { G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph // K G }) =>\n  (↑G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph).chi =\n    (↑G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph).maxDeg + 1"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.V",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Type",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) => Fin G.a ⊕ Fin G.b"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.absentA",
+      "type": "(G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) → {q : ℕ} → (G.V → Finset (Fin q)) → Fin q → ℕ",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) {q : ℕ} (P : G.V → Finset (Fin q)) (c : Fin q) =>\n  {x : Fin G.a | c ∈ P (Sum.inl x)}.card"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.absentB",
+      "type": "(G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) → {q : ℕ} → (G.V → Finset (Fin q)) → Fin q → ℕ",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) {q : ℕ} (P : G.V → Finset (Fin q)) (c : Fin q) =>\n  {y : Fin G.b | c ∈ P (Sum.inr y)}.card"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.chi",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → ℕ",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  AbsenceSystemsCharacteriseTypeTotalColouringNear.totalChromaticNumber G.graph"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.compl",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  { a := G.a, b := G.b, a_pos := ⋯, b_pos := ⋯, adj := fun (x : Fin G.a) (y : Fin G.b) => ¬G.adj x y }"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.deficiency",
+      "type": "(G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) → G.V → ℕ",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) (v : G.V) => G.maxDeg - G.deg v"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.deg",
+      "type": "(G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) → G.V → ℕ",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) (v : G.V) => (G.graph.neighborSet v).ncard"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.degreeCount",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → ℕ → ℕ",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) (j : ℕ) => {v : G.V | G.deg v = j}.ncard"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.edgeCount",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → ℕ",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) => G.graph.edgeSet.ncard"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encode",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → List Bool",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  List.replicate G.a true ++\n    false ::\n      (List.replicate G.b true ++\n        false ::\n          List.flatMap (fun (x : Fin G.a) => List.map (fun (y : Fin G.b) => decide (G.adj x y)) (List.finRange G.b))\n            (List.finRange G.a))"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn",
+      "type": "(K : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop) →\n  { G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph // K G } → List Bool",
+      "value": "fun (K : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop)\n    (G : { G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph // K G }) =>\n  (↑G).encode",
+      "value_typed": "fun (K : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → Prop)\n    (G : { G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph // K G }) =>\n  (↑G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph).encode"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.graph",
+      "type": "(G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) → SimpleGraph G.V",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) =>\n  SimpleGraph.fromRel fun (u v : G.V) => ∃ (x : Fin G.a) (y : Fin G.b), u = Sum.inl x ∧ v = Sum.inr y ∧ G.adj x y"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.maxDeg",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → ℕ",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) => Finset.univ.sup G.deg"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.shortfall",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph → ℕ",
+      "value": "fun (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) => G.a * G.maxDeg - G.edgeCount"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePacking",
+      "type": "{V : Type} → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type} (H : SimpleGraph V) (t : ℕ) =>\n  ∃ (r : ℕ) (s : Fin r → ℕ) (φ : (i : Fin r) → (completeBipartiteGraph (Fin (s i)) (Fin (s i))).Copy H),\n    (∀ (i : Fin r), 2 ≤ s i) ∧\n      (∀ (i j : Fin r), i ≠ j → Disjoint (Set.range ⇑(φ i)) (Set.range ⇑(φ j))) ∧ t ≤ ∑ i : Fin r, (s i - 1)",
+      "value_typed": "fun {V : Type} (H : SimpleGraph V) (t : ℕ) =>\n  ∃ (r : ℕ) (s : Fin r → ℕ) (φ : (i : Fin r) → (completeBipartiteGraph (Fin (s i)) (Fin (s i))).Copy H),\n    (∀ (i : Fin r), 2 ≤ s i) ∧\n      (∀ (i j : Fin r),\n          i ≠ j →\n            Disjoint (Set.range (⇑(φ i) : Fin (s i) ⊕ Fin (s i) → V))\n              (Set.range (⇑(φ j) : Fin (s j) ⊕ Fin (s j) → V))) ∧\n        t ≤ ∑ i : Fin r, (s i - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePartition",
+      "type": "{V : Type} → [Fintype V] → [DecidableEq V] → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type} [Fintype V] [DecidableEq V] (H : SimpleGraph V) (m : ℕ) =>\n  ∃ (Q : Finpartition Finset.univ),\n    Q.parts.card ≤ m ∧\n      ∀ U ∈ Q.parts, ∃ (s : ℕ), 1 ≤ s ∧ Nonempty (SimpleGraph.induce (↑U) H ≃g completeBipartiteGraph (Fin s) (Fin s))",
+      "value_typed": "fun {V : Type} [Fintype V] [DecidableEq V] (H : SimpleGraph V) (m : ℕ) =>\n  ∃ (Q : Finpartition Finset.univ),\n    Q.parts.card ≤ m ∧\n      ∀ U ∈ Q.parts,\n        ∃ (s : ℕ), 1 ≤ s ∧ Nonempty (SimpleGraph.induce (↑U : Set V) H ≃g completeBipartiteGraph (Fin s) (Fin s))"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.HasDistinguishingColouring",
+      "type": "{V : Type} → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type} (H : SimpleGraph V) (k : ℕ) =>\n  ∃ (g : ↑H.edgeSet → Fin k),\n    AbsenceSystemsCharacteriseTypeTotalColouringNear.IsProperEdgeColouring H g ∧\n      ∀ (u v : V),\n        u ≠ v →\n          AbsenceSystemsCharacteriseTypeTotalColouringNear.seen H g u ≠\n            AbsenceSystemsCharacteriseTypeTotalColouringNear.seen H g v",
+      "value_typed": "fun {V : Type} (H : SimpleGraph V) (k : ℕ) =>\n  ∃ (g : (↑H.edgeSet : Type) → Fin k),\n    AbsenceSystemsCharacteriseTypeTotalColouringNear.IsProperEdgeColouring H g ∧\n      ∀ (u v : V),\n        u ≠ v →\n          AbsenceSystemsCharacteriseTypeTotalColouringNear.seen H g u ≠\n            AbsenceSystemsCharacteriseTypeTotalColouringNear.seen H g v"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.InNP",
+      "type": "{α : Type} → (α → List Bool) → (α → Prop) → Prop",
+      "value": "fun {α : Type} (enc : α → List Bool) (P : α → Prop) =>\n  ∃ (p : Polynomial ℕ) (V : α × List Bool → Bool),\n    Nonempty\n        (Turing.TM2ComputableInPolyTime\n          (fun (a : α × List Bool) => AbsenceSystemsCharacteriseTypeTotalColouringNear.pairCode (enc a.1) a.2)\n          Computability.encodeBool V) ∧\n      ∀ (a : α), P a ↔ ∃ (c : List Bool), c.length ≤ Polynomial.eval (enc a).length p ∧ V (a, c) = true"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.InP",
+      "type": "{α : Type} → (α → List Bool) → (α → Prop) → Prop",
+      "value": "fun {α : Type} (enc : α → List Bool) (P : α → Prop) =>\n  ∃ (V : α → Bool),\n    Nonempty (Turing.TM2ComputableInPolyTime enc Computability.encodeBool V) ∧ ∀ (a : α), P a ↔ V a = true"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.IsProperEdgeColouring",
+      "type": "{V C : Type} → (H : SimpleGraph V) → (↑H.edgeSet → C) → Prop",
+      "type_typed": "{V C : Type} → (H : SimpleGraph V) → ((↑H.edgeSet : Type) → C) → Prop",
+      "value": "fun {V C : Type} (H : SimpleGraph V) (g : ↑H.edgeSet → C) =>\n  ∀ (e e' : ↑H.edgeSet), e ≠ e' → (∃ v ∈ ↑e, v ∈ ↑e') → g e ≠ g e'",
+      "value_typed": "fun {V C : Type} (H : SimpleGraph V) (g : (↑H.edgeSet : Type) → C) =>\n  ∀ (e e' : (↑H.edgeSet : Type)), e ≠ e' → (∃ v ∈ (↑e : Sym2 V), v ∈ (↑e' : Sym2 V)) → g e ≠ g e'"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.IsTotalColouring",
+      "type": "{V C : Type} → (H : SimpleGraph V) → (V → C) → (↑H.edgeSet → C) → Prop",
+      "type_typed": "{V C : Type} → (H : SimpleGraph V) → (V → C) → ((↑H.edgeSet : Type) → C) → Prop",
+      "value": "fun {V C : Type} (H : SimpleGraph V) (f : V → C) (g : ↑H.edgeSet → C) =>\n  (∀ (u v : V), H.Adj u v → f u ≠ f v) ∧\n    AbsenceSystemsCharacteriseTypeTotalColouringNear.IsProperEdgeColouring H g ∧\n      ∀ (v : V), f v ∉ AbsenceSystemsCharacteriseTypeTotalColouringNear.seen H g v",
+      "value_typed": "fun {V C : Type} (H : SimpleGraph V) (f : V → C) (g : (↑H.edgeSet : Type) → C) =>\n  (∀ (u v : V), H.Adj u v → f u ≠ f v) ∧\n    AbsenceSystemsCharacteriseTypeTotalColouringNear.IsProperEdgeColouring H g ∧\n      ∀ (v : V), f v ∉ AbsenceSystemsCharacteriseTypeTotalColouringNear.seen H g v"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.IsTriangleDecomposition",
+      "type": "{V : Type} → SimpleGraph V → Set (Finset V) → Prop",
+      "value": "fun {V : Type} (H : SimpleGraph V) (T : Set (Finset V)) =>\n  (∀ t ∈ T, H.IsNClique 3 t) ∧ ∀ (u v : V), H.Adj u v → ∃! t : Finset V, t ∈ T ∧ u ∈ t ∧ v ∈ t"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.NPComplete",
+      "type": "{α : Type} → (α → List Bool) → (α → Prop) → Prop",
+      "value": "fun {α : Type} (enc : α → List Bool) (P : α → Prop) =>\n  AbsenceSystemsCharacteriseTypeTotalColouringNear.InNP enc P ∧\n    AbsenceSystemsCharacteriseTypeTotalColouringNear.NPHard enc P"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.NPHard",
+      "type": "{α : Type} → (α → List Bool) → (α → Prop) → Prop",
+      "value": "fun {α : Type} (enc : α → List Bool) (P : α → Prop) =>\n  ∀ (L : List Bool → Prop),\n    AbsenceSystemsCharacteriseTypeTotalColouringNear.InNP (fun (x : List Bool) => x) L →\n      ∃ (f : List Bool → α),\n        Nonempty (Turing.TM2ComputableInPolyTime (fun (x : List Bool) => x) enc f) ∧ ∀ (x : List Bool), L x ↔ P (f x)"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.SquareFree",
+      "type": "{V : Type} → SimpleGraph V → Prop",
+      "value": "fun {V : Type} (H : SimpleGraph V) => ∀ (v : V) (c : H.Walk v v), c.IsCycle → c.length ≠ 4"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.ThreeDimensionalMatchingHard",
+      "type": "Prop",
+      "value": "AbsenceSystemsCharacteriseTypeTotalColouringNear.NPHard\n  AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem.encode\n  AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem.HasMatching"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TriangleThreshold.eq_1",
+          "statement": "∀ (γ : ℝ) (m₀ : ℕ), AbsenceSystemsCharacteriseTypeTotalColouringNear.TriangleThreshold γ m₀ = ∀ (m : ℕ), m₀ ≤ m → ∀ (H : SimpleGraph (Fin 3 × Fin m)), (∀ (u v : Fin 3 × Fin m), H.Adj u v → u.1 ≠ v.1) → (∀ (v : Fin 3 × Fin m) (j j' : Fin 3), j ≠ v.1 → j' ≠ v.1 → AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree H v j = AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree H v j') → (∀ (v : Fin 3 × Fin m) (j : Fin 3), j ≠ v.1 → (24 / 25 + γ) * (↑m : ℝ) ≤ (↑(AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree H v j) : ℝ)) → ∃ (T : Set (Finset (Fin 3 × Fin m))), AbsenceSystemsCharacteriseTypeTotalColouringNear.IsTriangleDecomposition H T"
+        }
+      ],
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TriangleThreshold",
+      "type": "ℝ → ℕ → Prop",
+      "value": "fun (γ : ℝ) (m₀ : ℕ) =>\n  ∀ (m : ℕ),\n    m₀ ≤ m →\n      ∀ (H : SimpleGraph (Fin 3 × Fin m)),\n        (∀ (u v : Fin 3 × Fin m), H.Adj u v → u.1 ≠ v.1) →\n          (∀ (v : Fin 3 × Fin m) (j j' : Fin 3),\n              j ≠ v.1 →\n                j' ≠ v.1 →\n                  AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree H v j =\n                    AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree H v j') →\n            (∀ (v : Fin 3 × Fin m) (j : Fin 3),\n                j ≠ v.1 → (24 / 25 + γ) * ↑m ≤ ↑(AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree H v j)) →\n              ∃ (T : Set (Finset (Fin 3 × Fin m))),\n                AbsenceSystemsCharacteriseTypeTotalColouringNear.IsTriangleDecomposition H T",
+      "value_typed": "fun (γ : ℝ) (m₀ : ℕ) =>\n  ∀ (m : ℕ),\n    m₀ ≤ m →\n      ∀ (H : SimpleGraph (Fin 3 × Fin m)),\n        (∀ (u v : Fin 3 × Fin m), H.Adj u v → u.1 ≠ v.1) →\n          (∀ (v : Fin 3 × Fin m) (j j' : Fin 3),\n              j ≠ v.1 →\n                j' ≠ v.1 →\n                  AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree H v j =\n                    AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree H v j') →\n            (∀ (v : Fin 3 × Fin m) (j : Fin 3),\n                j ≠ v.1 →\n                  (24 / 25 + γ) * (↑m : ℝ) ≤\n                    (↑(AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree H v j) : ℝ)) →\n              ∃ (T : Set (Finset (Fin 3 × Fin m))),\n                AbsenceSystemsCharacteriseTypeTotalColouringNear.IsTriangleDecomposition H T"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "q",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "mem",
+              "type": "Fin q → Fin q → Fin q → Prop"
+            }
+          ],
+          "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem.mk",
+          "type": "(q : ℕ) → (Fin q → Fin q → Fin q → Prop) → AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "q",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem.q",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "mem",
+          "projection": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem.mem",
+          "type": "Fin q → Fin q → Fin q → Prop"
+        }
+      ],
+      "kind": "structure",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem.HasMatching",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem → Prop",
+      "value": "fun (S : AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem) =>\n  ∃ (M : Finset (Fin S.q × Fin S.q × Fin S.q)),\n    M.card = S.q ∧\n      (∀ t ∈ M, S.mem t.1 t.2.1 t.2.2) ∧ ∀ t ∈ M, ∀ u ∈ M, t ≠ u → t.1 ≠ u.1 ∧ t.2.1 ≠ u.2.1 ∧ t.2.2 ≠ u.2.2"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem.encode",
+      "type": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem → List Bool",
+      "value": "fun (S : AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem) =>\n  List.replicate S.q true ++\n    false ::\n      List.flatMap\n        (fun (x : Fin S.q) =>\n          List.flatMap (fun (y : Fin S.q) => List.map (fun (z : Fin S.q) => decide (S.mem x y z)) (List.finRange S.q))\n            (List.finRange S.q))\n        (List.finRange S.q)"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.matchingNumber",
+      "type": "{V : Type} → SimpleGraph V → ℕ",
+      "value": "fun {V : Type} (H : SimpleGraph V) =>\n  sSup\n    {m : ℕ |\n      ∃ (M : Finset (Sym2 V)), ↑M ⊆ H.edgeSet ∧ (∀ e ∈ M, ∀ e' ∈ M, e ≠ e' → ∀ (v : V), ¬(v ∈ e ∧ v ∈ e')) ∧ M.card = m}",
+      "value_typed": "fun {V : Type} (H : SimpleGraph V) =>\n  sSup\n    {m : ℕ |\n      ∃ (M : Finset (Sym2 V)),\n        (↑M : Set (Sym2 V)) ⊆ H.edgeSet ∧ (∀ e ∈ M, ∀ e' ∈ M, e ≠ e' → ∀ (v : V), ¬(v ∈ e ∧ v ∈ e')) ∧ M.card = m}"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.pairCode",
+      "type": "List Bool → List Bool → List Bool",
+      "value": "fun (x c : List Bool) => List.flatMap (fun (b : Bool) => [true, b]) x ++ false :: c"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree",
+      "type": "{m : ℕ} → SimpleGraph (Fin 3 × Fin m) → Fin 3 × Fin m → Fin 3 → ℕ",
+      "value": "fun {m : ℕ} (H : SimpleGraph (Fin 3 × Fin m)) (v : Fin 3 × Fin m) (j : Fin 3) => {y : Fin m | H.Adj v (j, y)}.ncard"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.seen",
+      "type": "{V C : Type} → (H : SimpleGraph V) → (↑H.edgeSet → C) → V → Set C",
+      "type_typed": "{V C : Type} → (H : SimpleGraph V) → ((↑H.edgeSet : Type) → C) → V → Set C",
+      "value": "fun {V C : Type} (H : SimpleGraph V) (g : ↑H.edgeSet → C) (v : V) => {c : C | ∃ (e : ↑H.edgeSet), v ∈ ↑e ∧ g e = c}",
+      "value_typed": "fun {V C : Type} (H : SimpleGraph V) (g : (↑H.edgeSet : Type) → C) (v : V) =>\n  {c : C | ∃ (e : (↑H.edgeSet : Type)), v ∈ (↑e : Sym2 V) ∧ g e = c}"
+    },
+    {
+      "kind": "def",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.totalChromaticNumber",
+      "type": "{V : Type} → SimpleGraph V → ℕ",
+      "value": "fun {V : Type} (H : SimpleGraph V) =>\n  sInf\n    {k : ℕ |\n      ∃ (f : V → Fin k) (g : ↑H.edgeSet → Fin k),\n        AbsenceSystemsCharacteriseTypeTotalColouringNear.IsTotalColouring H f g}",
+      "value_typed": "fun {V : Type} (H : SimpleGraph V) =>\n  sInf\n    {k : ℕ |\n      ∃ (f : V → Fin k) (g : (↑H.edgeSet : Type) → Fin k),\n        AbsenceSystemsCharacteriseTypeTotalColouringNear.IsTotalColouring H f g}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.Balanced",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.HasAbsenceSystem",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.HasMissingDigraph",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.NearComplete",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.mk",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.mk",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.rec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.rec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapOne",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapTwo",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.deficiency",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.deg",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.degreeCount",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.edgeCount",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.maxDeg",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.shortfall",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePacking",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TriangleThreshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.half_deficiency_type_two_examples",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.matchingNumber",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.packing_of_type_one",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.square_free_type_two_examples",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.totalChromaticNumber",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.half_deficiency_type_two_examples",
+      "statement": "∀ (d : ℕ), Even d → 6 ≤ d → ∃ (n₁ : ℕ), ∀ (n : ℕ), n₁ ≤ n → ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), G.NearComplete ∧ G.a = n ∧ G.b = n ∧ G.maxDeg + 1 = n ∧ G.shortfall = d ∧ (∃ (v : G.V), G.deficiency v = d / 2 + 3 ∧ ∀ (w : G.V), w ≠ v → G.deficiency w ≤ d / 2) ∧ G.chi = G.maxDeg + 2",
+      "statement_sha256": "079cc851b258b7af367d01ef988c9714c9a276dbdb3becec21df988eac770f89"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "statement": "AbsenceSystemsCharacteriseTypeTotalColouringNear.ThreeDimensionalMatchingHard → ∃ (n₀ : ℕ), (∃ (mT : ℕ), IsLeast {m₀ : ℕ | AbsenceSystemsCharacteriseTypeTotalColouringNear.TriangleThreshold 8e-3 m₀} mT ∧ n₀ = max (10 ^ 12) (2 * mT)) ∧ (∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → ∀ (q : ℕ) (P : G.V → Finset (Fin q)), G.PaletteHypotheses q P → G.RealisesAbsences q P) ∧ (∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → G.NearComplete → (G.HasAbsenceSystem → G.chi = G.maxDeg + 1) ∧ (¬G.HasAbsenceSystem → G.chi = G.maxDeg + 2)) ∧ (∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → G.NearComplete → G.a < G.b → (¬(G.b = G.a + 1 ∧ G.maxDeg = G.a) → G.chi = G.maxDeg + 1) ∧ (G.b = G.a + 1 → G.maxDeg = G.a → (∀ (x : Fin G.a), G.deg (Sum.inl x) = G.maxDeg) → (G.chi = G.maxDeg + 1 ↔ G.HasMissingDigraph))) ∧ (∀ (m : ℕ), ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), m ≤ G.N ∧ G.NearComplete ∧ G.b = G.a + 1 ∧ G.maxDeg = G.a ∧ (∀ (x : Fin G.a), G.deg (Sum.inl x) = G.maxDeg) ∧ G.chi = G.maxDeg + 1) ∧ (∀ (m : ℕ), ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), m ≤ G.N ∧ G.NearComplete ∧ G.b = G.a + 1 ∧ G.maxDeg = G.a ∧ (∀ (x : Fin G.a), G.deg (Sum.inl x) = G.maxDeg) ∧ G.chi = G.maxDeg + 2) ∧ (∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → G.NearComplete → G.a = G.b → (G.maxDeg + 2 ≤ G.a → G.a - G.maxDeg - 1 ≤ G.shortfall → G.chi = G.maxDeg + 1) ∧ (G.maxDeg + 2 ≤ G.a → G.shortfall ≤ G.a - G.maxDeg - 2 → G.chi = G.maxDeg + 1 → AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePacking G.compl.graph (G.a - G.maxDeg - 1 - G.shortfall)) ∧ (G.maxDeg + 2 ≤ G.a → AbsenceSystemsCharacteriseTypeTotalColouringNear.SquareFree G.compl.graph → (G.chi = G.maxDeg + 1 ↔ G.a - G.maxDeg - 1 ≤ G.shortfall)) ∧ (G.maxDeg = G.a → (G.chi = G.a + 1 ↔ G.a ≤ G.compl.edgeCount + AbsenceSystemsCharacteriseTypeTotalColouringNear.matchingNumber G.compl.graph)) ∧ (G.a ≤ G.shortfall → G.chi = G.maxDeg + 1) ∧ (G.maxDeg + 1 = G.a → (∀ (v : G.V), ↑(G.deficiency v) ≤ ↑G.shortfall / 2) → G.chi = G.maxDeg + 1)) ∧ (∀ (h : ℕ), 2 ≤ h → ∃ (n₁ : ℕ), ∀ (n : ℕ), n₁ ≤ n → ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), G.NearComplete ∧ G.a = n ∧ G.b = n ∧ G.maxDeg + h = n ∧ G.shortfall = h - 2 ∧ AbsenceSystemsCharacteriseTypeTotalColouringNear.SquareFree G.compl.graph ∧ G.chi = G.maxDeg + 2) ∧ (∀ (d : ℕ), Even d → 6 ≤ d → ∃ (n₁ : ℕ), ∀ (n : ℕ), n₁ ≤ n → ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), G.NearComplete ∧ G.a = n ∧ G.b = n ∧ G.maxDeg + 1 = n ∧ G.shortfall = d ∧ (∃ (v : G.V), G.deficiency v = d / 2 + 3 ∧ ∀ (w : G.V), w ≠ v → G.deficiency w ≤ d / 2) ∧ G.chi = G.maxDeg + 2) ∧ (∀ (c : ℝ), 1 / 2 < c → ∃ (d : ℕ) (n₁ : ℕ), 0 < d ∧ ∀ (n : ℕ), n₁ ≤ n → ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), G.NearComplete ∧ G.a = n ∧ G.b = n ∧ G.maxDeg + 1 = n ∧ G.shortfall = d ∧ (∀ (v : G.V), ↑(G.deficiency v) ≤ c * ↑d) ∧ G.chi = G.maxDeg + 2) ∧ AbsenceSystemsCharacteriseTypeTotalColouringNear.NPComplete (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap n₀ 1)) (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap n₀ 1)) ∧ AbsenceSystemsCharacteriseTypeTotalColouringNear.NPComplete (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapOne n₀)) (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapOne n₀)) ∧ AbsenceSystemsCharacteriseTypeTotalColouringNear.NPComplete (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapTwo n₀)) (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapTwo n₀)) ∧ (∀ (h : ℕ), h ≠ 1 → AbsenceSystemsCharacteriseTypeTotalColouringNear.InP (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap n₀ h)) (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap n₀ h))) ∧ (∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → G.a = G.b → ∀ (k : ℕ), (∀ (v : G.compl.V), G.compl.deg v = k) → ↑k ≤ ↑G.a / 100 → (G.chi = G.a - k + 1 ↔ AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePartition G.compl.graph (G.a - k + 1))) ∧ (∀ (t : ℝ), 0 < t → t < 1 → AbsenceSystemsCharacteriseTypeTotalColouringNear.NPComplete (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.RegularComplement n₀ t)) (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.RegularComplement n₀ t))) ∧ ∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → G.NearComplete → ∃ (k : ℕ), G.IsCountingBound k ∧ IsLeast {k : ℕ | AbsenceSystemsCharacteriseTypeTotalColouringNear.HasDistinguishingColouring G.graph k} k ∧ (2 ≤ G.a → ↑G.a < 995 / 1000 * ↑G.b → (G.degreeCount G.maxDeg = 1 → k = G.maxDeg) ∧ (G.degreeCount G.maxDeg ≠ 1 → k = G.maxDeg + 1))",
+      "statement_sha256": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "statement_typed": "AbsenceSystemsCharacteriseTypeTotalColouringNear.ThreeDimensionalMatchingHard → ∃ (n₀ : ℕ), (∃ (mT : ℕ), IsLeast {m₀ : ℕ | AbsenceSystemsCharacteriseTypeTotalColouringNear.TriangleThreshold 8e-3 m₀} mT ∧ n₀ = max (10 ^ 12) (2 * mT)) ∧ (∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → ∀ (q : ℕ) (P : G.V → Finset (Fin q)), G.PaletteHypotheses q P → G.RealisesAbsences q P) ∧ (∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → G.NearComplete → (G.HasAbsenceSystem → G.chi = G.maxDeg + 1) ∧ (¬G.HasAbsenceSystem → G.chi = G.maxDeg + 2)) ∧ (∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → G.NearComplete → G.a < G.b → (¬(G.b = G.a + 1 ∧ G.maxDeg = G.a) → G.chi = G.maxDeg + 1) ∧ (G.b = G.a + 1 → G.maxDeg = G.a → (∀ (x : Fin G.a), G.deg (Sum.inl x) = G.maxDeg) → (G.chi = G.maxDeg + 1 ↔ G.HasMissingDigraph))) ∧ (∀ (m : ℕ), ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), m ≤ G.N ∧ G.NearComplete ∧ G.b = G.a + 1 ∧ G.maxDeg = G.a ∧ (∀ (x : Fin G.a), G.deg (Sum.inl x) = G.maxDeg) ∧ G.chi = G.maxDeg + 1) ∧ (∀ (m : ℕ), ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), m ≤ G.N ∧ G.NearComplete ∧ G.b = G.a + 1 ∧ G.maxDeg = G.a ∧ (∀ (x : Fin G.a), G.deg (Sum.inl x) = G.maxDeg) ∧ G.chi = G.maxDeg + 2) ∧ (∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → G.NearComplete → G.a = G.b → (G.maxDeg + 2 ≤ G.a → G.a - G.maxDeg - 1 ≤ G.shortfall → G.chi = G.maxDeg + 1) ∧ (G.maxDeg + 2 ≤ G.a → G.shortfall ≤ G.a - G.maxDeg - 2 → G.chi = G.maxDeg + 1 → AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePacking G.compl.graph (G.a - G.maxDeg - 1 - G.shortfall)) ∧ (G.maxDeg + 2 ≤ G.a → AbsenceSystemsCharacteriseTypeTotalColouringNear.SquareFree G.compl.graph → (G.chi = G.maxDeg + 1 ↔ G.a - G.maxDeg - 1 ≤ G.shortfall)) ∧ (G.maxDeg = G.a → (G.chi = G.a + 1 ↔ G.a ≤ G.compl.edgeCount + AbsenceSystemsCharacteriseTypeTotalColouringNear.matchingNumber G.compl.graph)) ∧ (G.a ≤ G.shortfall → G.chi = G.maxDeg + 1) ∧ (G.maxDeg + 1 = G.a → (∀ (v : G.V), (↑(G.deficiency v) : ℚ) ≤ (↑G.shortfall : ℚ) / 2) → G.chi = G.maxDeg + 1)) ∧ (∀ (h : ℕ), 2 ≤ h → ∃ (n₁ : ℕ), ∀ (n : ℕ), n₁ ≤ n → ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), G.NearComplete ∧ G.a = n ∧ G.b = n ∧ G.maxDeg + h = n ∧ G.shortfall = h - 2 ∧ AbsenceSystemsCharacteriseTypeTotalColouringNear.SquareFree G.compl.graph ∧ G.chi = G.maxDeg + 2) ∧ (∀ (d : ℕ), Even d → 6 ≤ d → ∃ (n₁ : ℕ), ∀ (n : ℕ), n₁ ≤ n → ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), G.NearComplete ∧ G.a = n ∧ G.b = n ∧ G.maxDeg + 1 = n ∧ G.shortfall = d ∧ (∃ (v : G.V), G.deficiency v = d / 2 + 3 ∧ ∀ (w : G.V), w ≠ v → G.deficiency w ≤ d / 2) ∧ G.chi = G.maxDeg + 2) ∧ (∀ (c : ℝ), 1 / 2 < c → ∃ (d : ℕ) (n₁ : ℕ), 0 < d ∧ ∀ (n : ℕ), n₁ ≤ n → ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), G.NearComplete ∧ G.a = n ∧ G.b = n ∧ G.maxDeg + 1 = n ∧ G.shortfall = d ∧ (∀ (v : G.V), (↑(G.deficiency v) : ℝ) ≤ c * (↑d : ℝ)) ∧ G.chi = G.maxDeg + 2) ∧ AbsenceSystemsCharacteriseTypeTotalColouringNear.NPComplete (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap n₀ 1)) (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap n₀ 1)) ∧ AbsenceSystemsCharacteriseTypeTotalColouringNear.NPComplete (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapOne n₀)) (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapOne n₀)) ∧ AbsenceSystemsCharacteriseTypeTotalColouringNear.NPComplete (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapTwo n₀)) (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapTwo n₀)) ∧ (∀ (h : ℕ), h ≠ 1 → AbsenceSystemsCharacteriseTypeTotalColouringNear.InP (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap n₀ h)) (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap n₀ h))) ∧ (∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → G.a = G.b → ∀ (k : ℕ), (∀ (v : G.compl.V), G.compl.deg v = k) → (↑k : ℚ) ≤ (↑G.a : ℚ) / 100 → (G.chi = G.a - k + 1 ↔ AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePartition G.compl.graph (G.a - k + 1))) ∧ (∀ (t : ℝ), 0 < t → t < 1 → AbsenceSystemsCharacteriseTypeTotalColouringNear.NPComplete (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.RegularComplement n₀ t)) (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.RegularComplement n₀ t))) ∧ ∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), n₀ ≤ G.N → G.NearComplete → ∃ (k : ℕ), G.IsCountingBound k ∧ IsLeast {k : ℕ | AbsenceSystemsCharacteriseTypeTotalColouringNear.HasDistinguishingColouring G.graph k} k ∧ (2 ≤ G.a → (↑G.a : ℚ) < 995 / 1000 * (↑G.b : ℚ) → (G.degreeCount G.maxDeg = 1 → k = G.maxDeg) ∧ (G.degreeCount G.maxDeg ≠ 1 → k = G.maxDeg + 1))"
+    },
+    {
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.packing_of_type_one",
+      "statement": "∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), G.a = G.b → G.chi = G.maxDeg + 1 → AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePacking G.compl.graph (G.a - G.maxDeg - 1 - G.shortfall)",
+      "statement_sha256": "e78e8e52ec4ff201a2b5b3d289352d9c420ae683c78c6ddcd502034050ca1672"
+    },
+    {
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.shortfall_eq_sum",
+      "statement": "∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), G.a = G.b → G.shortfall = ∑ x : Fin G.a, G.deficiency (Sum.inl x) ∧ G.shortfall = ∑ y : Fin G.b, G.deficiency (Sum.inr y)",
+      "statement_sha256": "ac0bae0506c30fec31e1b61ae87d24cefd529ce284c73bee0321a37d9944c877"
+    },
+    {
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.square_free_type_two_examples",
+      "statement": "∀ (h : ℕ), 2 ≤ h → ∃ (n₁ : ℕ), ∀ (n : ℕ), n₁ ≤ n → ∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), G.NearComplete ∧ G.a = n ∧ G.b = n ∧ G.maxDeg + h = n ∧ G.shortfall = h - 2 ∧ AbsenceSystemsCharacteriseTypeTotalColouringNear.SquareFree G.compl.graph ∧ G.chi = G.maxDeg + 2",
+      "statement_sha256": "ddeda476475ead91a40d9aedd0c6b0ec95ea234180deb3a3b2eca1a888106aa0"
+    },
+    {
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.type_one_or_two",
+      "statement": "∀ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), (G.chi = G.maxDeg + 1 ∨ G.chi = G.maxDeg + 2) ∧ (G.chi = G.maxDeg + 1 → G.HasAbsenceSystem)",
+      "statement_sha256": "33970700227f39c7c1a74f177c807557e353b694f7b011281178e11d2d674705"
+    }
+  ]
+}

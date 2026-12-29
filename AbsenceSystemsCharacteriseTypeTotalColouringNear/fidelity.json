@@ -1,0 +1,783 @@
+{
+  "schema_version": 2,
+  "target": "AbsenceSystemsCharacteriseTypeTotalColouringNear",
+  "discipline": "tcs",
+  "sources_sha256": "a34f68f8dfa252f5f214db91b4cad6f8f32379e74ea988c0f1cc0ac2cfbf1e11",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 3104,
+    "specification_definitions": 50,
+    "compared_theorems": 6,
+    "supporting": 3098,
+    "note": "AbsenceSystemsCharacteriseTypeTotalColouringNear/Verify.lean runs #print axioms on 3,104 declarations: the 6 library theorems that prove the statements compared in Challenge.lean, 3,048 other theorems and lemmas, 47 definitions, and 3 structures and inductive types (AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph, AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses, AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem). Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "Put eps = 10^(-5). There is an absolute integer n_0 such that the following hold. G is a bipartite graph with sides A, B, maximum degree D, N = max(|A|,|B|) >= n_0, and J is its bipartite complement. Call G near-complete if every vertex is adjacent to at least (1 - eps) of the opposite side. [Theorem context: If the NP-hardness of three-dimensional matching (the hypothesis ThreeDimensionalMatchingHard) holds, then parts (1) to (7) hold with n_0 = max(10^12, 2 m_T), where m_T is the least number m_0 such that the conclusion of the theorem on triangle decompositions (TripartiteTriangleDecomposition, proved here) holds for gamma = 0.008 and all part sizes m >= m_0, for bipartite graphs G with nonempty sides of sizes a and b, N = max(a, b), maximum degree D and bipartite complement J, with N >= n_0 in every statement about all graphs. (1) If all degrees are at least 0.99 N, D <= q <= 1.01 N, and the sets P(v) of q - deg(v) of the q colours leave equally many vertices on the two sides to every colour, with at most N/70 vertices per side missing a colour outside a set of at most N/1000 exceptional colours, and with each exceptional colour left to no vertex or to at least N/20 vertices per side, then G has a proper edge colouring in which P(v) is exactly the set of colours absent at v. In the other parts G is near-complete, except for the first statement of (6b). (2) G is Type 1 if it has an absence system and Type 2 otherwise. (3) If a < b then G is Type 1, unless b = a+1 and D = a. In that case, if all vertices of A have degree D, then G is Type 1 exactly when a loopless digraph on B with no repeated arcs has out-degree and in-degree at each y equal to the number of non-neighbours of y in A; both outcomes occur for arbitrarily large N. (4) and (5a) For a = b = n with shortfall d = nD - e(G): D <= n-2 and d >= n-D-1 give Type 1; for D <= n-2 and d <= n-D-2 a Type 1 graph has disjoint K_{s_i,s_i} in J with the sum of the s_i - 1 at least n-D-1-d, and for D <= n-2 and J without 4-cycles Type 1 is equivalent to d >= n-D-1; for D = n Type 1 is equivalent to e(J) + nu(J) >= n; d >= n gives Type 1; for D = n-1, deficiencies of at most d/2 give Type 1. The examples of (4b) and (5b) exist for all large n, and no constant above 1/2 suffices in (5a). (5c) Deciding Type 1 is NP-complete for equal sides n >= n_0 and D = n-1, also when J has no cycle shorter than 10 and at most two vertices of degree above 3, and also when J has no cycle shorter than 10 and exactly two vertices of degree above 3. (6a) For every fixed h other than 1 it is in P for D = n-h. (6b) If J is k-regular with k <= n/100, then the total chromatic number is n-k+1 exactly when the vertices can be partitioned into at most n-k+1 sets that each induce a K_{s,s} with s >= 1 in J; for every real t with 0 < t < 1 deciding Type 1 is NP-complete when J is k-regular with k <= n^t. (7) The least number of colours of a proper edge colouring in which all vertices see different colour sets is the least k with binomial(k, j) >= n_j for all j, where n_j counts the vertices of degree j; for 2 <= a < 0.995 b it is D if exactly one vertex has degree D, and D+1 otherwise.]",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "lean_statement_sha256": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Lean proves near_complete_bipartite_colouring only under ThreeDimensionalMatchingHard (problem [SP1], THREE-DIMENSIONAL MATCHING, of M. R. Garey and D. S. Johnson, 1979, via binder hM). Under hM, it yields a single threshold n0 = max(10^12, 2 * mT), where mT is the least m0 satisfying TriangleThreshold 0.008 m0 (proved unconditionally via tripartiteTriangleDecomposition from BKLOT.cor16_ablp), shared across all 17 clauses covering parts (1) to (7), with NearComplete enforcing degree >= (1 - 1/100000) of the opposite side in exact rational arithmetic."
+    },
+    {
+      "id": "C2",
+      "is_main": true,
+      "informal_statement": "Let every degree of G be at least 0.99N, let q be an integer with D <= q <= 1.01N, and give each vertex v a set P(v) of q - deg(v) colours from [q]. For a colour c let A_c, B_c be the sets of vertices v in A, B with c in P(v). Suppose |A| - |A_c| = |B| - |B_c| =: g_c for every c, and that |A_c|, |B_c| <= N/70 for all colours except at most N/1000, each exceptional colour having g_c = 0 or g_c >= N/20. Then G has a proper edge colouring with colours [q] in which P(v) is exactly the set of colours absent at v, for every v. [Theorem context: If the NP-hardness of three-dimensional matching (the hypothesis ThreeDimensionalMatchingHard) holds, then parts (1) to (7) hold with n_0 = max(10^12, 2 m_T), where m_T is the least number m_0 such that the conclusion of the theorem on triangle decompositions (TripartiteTriangleDecomposition, proved here) holds for gamma = 0.008 and all part sizes m >= m_0, for bipartite graphs G with nonempty sides of sizes a and b, N = max(a, b), maximum degree D and bipartite complement J, with N >= n_0 in every statement about all graphs. (1) If all degrees are at least 0.99 N, D <= q <= 1.01 N, and the sets P(v) of q - deg(v) of the q colours leave equally many vertices on the two sides to every colour, with at most N/70 vertices per side missing a colour outside a set of at most N/1000 exceptional colours, and with each exceptional colour left to no vertex or to at least N/20 vertices per side, then G has a proper edge colouring in which P(v) is exactly the set of colours absent at v. In the other parts G is near-complete, except for the first statement of (6b). (2) G is Type 1 if it has an absence system and Type 2 otherwise. (3) If a < b then G is Type 1, unless b = a+1 and D = a. In that case, if all vertices of A have degree D, then G is Type 1 exactly when a loopless digraph on B with no repeated arcs has out-degree and in-degree at each y equal to the number of non-neighbours of y in A; both outcomes occur for arbitrarily large N. (4) and (5a) For a = b = n with shortfall d = nD - e(G): D <= n-2 and d >= n-D-1 give Type 1; for D <= n-2 and d <= n-D-2 a Type 1 graph has disjoint K_{s_i,s_i} in J with the sum of the s_i - 1 at least n-D-1-d, and for D <= n-2 and J without 4-cycles Type 1 is equivalent to d >= n-D-1; for D = n Type 1 is equivalent to e(J) + nu(J) >= n; d >= n gives Type 1; for D = n-1, deficiencies of at most d/2 give Type 1. The examples of (4b) and (5b) exist for all large n, and no constant above 1/2 suffices in (5a). (5c) Deciding Type 1 is NP-complete for equal sides n >= n_0 and D = n-1, also when J has no cycle shorter than 10 and at most two vertices of degree above 3, and also when J has no cycle shorter than 10 and exactly two vertices of degree above 3. (6a) For every fixed h other than 1 it is in P for D = n-h. (6b) If J is k-regular with k <= n/100, then the total chromatic number is n-k+1 exactly when the vertices can be partitioned into at most n-k+1 sets that each induce a K_{s,s} with s >= 1 in J; for every real t with 0 < t < 1 deciding Type 1 is NP-complete when J is k-regular with k <= n^t. (7) The least number of colours of a proper edge colouring in which all vertices see different colour sets is the least k with binomial(k, j) >= n_j for all j, where n_j counts the vertices of degree j; for 2 <= a < 0.995 b it is D if exactly one vertex has degree D, and D+1 otherwise.]",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "lean_statement_sha256": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Clause (1) of near_complete_bipartite_colouring matches PaletteHypotheses and RealisesAbsences verbatim, without adding NearComplete, with exact rational bounds 99/100, 101/100, N/1000, N/70, and N/20. Lean proves near_complete_bipartite_colouring only under ThreeDimensionalMatchingHard (problem [SP1] of M. R. Garey and D. S. Johnson, 1979, via binder hM); the underlying proof of this clause (paletteBound_of_threshold in Palette.lean) does not use hM."
+    },
+    {
+      "id": "C3",
+      "is_main": true,
+      "informal_statement": "If G is near-complete, then chi''(G) = D + 1 if G has an absence system (see context), and chi''(G) = D + 2 otherwise. [Theorem context: If the NP-hardness of three-dimensional matching (the hypothesis ThreeDimensionalMatchingHard) holds, then parts (1) to (7) hold with n_0 = max(10^12, 2 m_T), where m_T is the least number m_0 such that the conclusion of the theorem on triangle decompositions (TripartiteTriangleDecomposition, proved here) holds for gamma = 0.008 and all part sizes m >= m_0, for bipartite graphs G with nonempty sides of sizes a and b, N = max(a, b), maximum degree D and bipartite complement J, with N >= n_0 in every statement about all graphs. (1) If all degrees are at least 0.99 N, D <= q <= 1.01 N, and the sets P(v) of q - deg(v) of the q colours leave equally many vertices on the two sides to every colour, with at most N/70 vertices per side missing a colour outside a set of at most N/1000 exceptional colours, and with each exceptional colour left to no vertex or to at least N/20 vertices per side, then G has a proper edge colouring in which P(v) is exactly the set of colours absent at v. In the other parts G is near-complete, except for the first statement of (6b). (2) G is Type 1 if it has an absence system and Type 2 otherwise. (3) If a < b then G is Type 1, unless b = a+1 and D = a. In that case, if all vertices of A have degree D, then G is Type 1 exactly when a loopless digraph on B with no repeated arcs has out-degree and in-degree at each y equal to the number of non-neighbours of y in A; both outcomes occur for arbitrarily large N. (4) and (5a) For a = b = n with shortfall d = nD - e(G): D <= n-2 and d >= n-D-1 give Type 1; for D <= n-2 and d <= n-D-2 a Type 1 graph has disjoint K_{s_i,s_i} in J with the sum of the s_i - 1 at least n-D-1-d, and for D <= n-2 and J without 4-cycles Type 1 is equivalent to d >= n-D-1; for D = n Type 1 is equivalent to e(J) + nu(J) >= n; d >= n gives Type 1; for D = n-1, deficiencies of at most d/2 give Type 1. The examples of (4b) and (5b) exist for all large n, and no constant above 1/2 suffices in (5a). (5c) Deciding Type 1 is NP-complete for equal sides n >= n_0 and D = n-1, also when J has no cycle shorter than 10 and at most two vertices of degree above 3, and also when J has no cycle shorter than 10 and exactly two vertices of degree above 3. (6a) For every fixed h other than 1 it is in P for D = n-h. (6b) If J is k-regular with k <= n/100, then the total chromatic number is n-k+1 exactly when the vertices can be partitioned into at most n-k+1 sets that each induce a K_{s,s} with s >= 1 in J; for every real t with 0 < t < 1 deciding Type 1 is NP-complete when J is k-regular with k <= n^t. (7) The least number of colours of a proper edge colouring in which all vertices see different colour sets is the least k with binomial(k, j) >= n_j for all j, where n_j counts the vertices of degree j; for 2 <= a < 0.995 b it is D if exactly one vertex has degree D, and D+1 otherwise.]",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "lean_statement_sha256": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Clause (2) of near_complete_bipartite_colouring matches both branches verbatim: NearComplete and N >= n0 imply chi = maxDeg + 1 when HasAbsenceSystem holds and chi = maxDeg + 2 when HasAbsenceSystem fails, where HasAbsenceSystem mentions no edge colouring. Lean proves near_complete_bipartite_colouring only under ThreeDimensionalMatchingHard (problem [SP1] of M. R. Garey and D. S. Johnson, 1979, via binder hM); the underlying proof of this clause (type_one_iff in Main.lean) does not use hM."
+    },
+    {
+      "id": "C4",
+      "is_main": true,
+      "informal_statement": "Let G be near-complete with |A| < |B|. Then chi''(G) = D + 1, except possibly when |B| = |A| + 1 and D = |A|. In that case, if every vertex of A has degree D, let m_b be the number of non-neighbours of b in A. Then chi''(G) = D + 1 if and only if there is a directed graph on B, without loops or repeated arcs, in which every b has out-degree m_b and in-degree m_b. Both outcomes occur for arbitrarily large N. [Theorem context: If the NP-hardness of three-dimensional matching (the hypothesis ThreeDimensionalMatchingHard) holds, then parts (1) to (7) hold with n_0 = max(10^12, 2 m_T), where m_T is the least number m_0 such that the conclusion of the theorem on triangle decompositions (TripartiteTriangleDecomposition, proved here) holds for gamma = 0.008 and all part sizes m >= m_0, for bipartite graphs G with nonempty sides of sizes a and b, N = max(a, b), maximum degree D and bipartite complement J, with N >= n_0 in every statement about all graphs. (1) If all degrees are at least 0.99 N, D <= q <= 1.01 N, and the sets P(v) of q - deg(v) of the q colours leave equally many vertices on the two sides to every colour, with at most N/70 vertices per side missing a colour outside a set of at most N/1000 exceptional colours, and with each exceptional colour left to no vertex or to at least N/20 vertices per side, then G has a proper edge colouring in which P(v) is exactly the set of colours absent at v. In the other parts G is near-complete, except for the first statement of (6b). (2) G is Type 1 if it has an absence system and Type 2 otherwise. (3) If a < b then G is Type 1, unless b = a+1 and D = a. In that case, if all vertices of A have degree D, then G is Type 1 exactly when a loopless digraph on B with no repeated arcs has out-degree and in-degree at each y equal to the number of non-neighbours of y in A; both outcomes occur for arbitrarily large N. (4) and (5a) For a = b = n with shortfall d = nD - e(G): D <= n-2 and d >= n-D-1 give Type 1; for D <= n-2 and d <= n-D-2 a Type 1 graph has disjoint K_{s_i,s_i} in J with the sum of the s_i - 1 at least n-D-1-d, and for D <= n-2 and J without 4-cycles Type 1 is equivalent to d >= n-D-1; for D = n Type 1 is equivalent to e(J) + nu(J) >= n; d >= n gives Type 1; for D = n-1, deficiencies of at most d/2 give Type 1. The examples of (4b) and (5b) exist for all large n, and no constant above 1/2 suffices in (5a). (5c) Deciding Type 1 is NP-complete for equal sides n >= n_0 and D = n-1, also when J has no cycle shorter than 10 and at most two vertices of degree above 3, and also when J has no cycle shorter than 10 and exactly two vertices of degree above 3. (6a) For every fixed h other than 1 it is in P for D = n-h. (6b) If J is k-regular with k <= n/100, then the total chromatic number is n-k+1 exactly when the vertices can be partitioned into at most n-k+1 sets that each induce a K_{s,s} with s >= 1 in J; for every real t with 0 < t < 1 deciding Type 1 is NP-complete when J is k-regular with k <= n^t. (7) The least number of colours of a proper edge colouring in which all vertices see different colour sets is the least k with binomial(k, j) >= n_j for all j, where n_j counts the vertices of degree j; for 2 <= a < 0.995 b it is D if exactly one vertex has degree D, and D+1 otherwise.]",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "lean_statement_sha256": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Clause (3) and the two following witness clauses of near_complete_bipartite_colouring match every condition verbatim, using HasMissingDigraph (a loopless Digraph on Fin G.b allowing opposite arcs with out-degree and in-degree matching the non-neighbour count in A) and proving both Type 1 and Type 2 occur in that exact subcase for arbitrarily large N. Lean proves near_complete_bipartite_colouring only under ThreeDimensionalMatchingHard (problem [SP1] of M. R. Garey and D. S. Johnson, 1979, via binder hM); the underlying proofs of these clauses (Unequal.lean, Directed.lean, DirectedExamples.lean) do not use hM."
+    },
+    {
+      "id": "C5",
+      "is_main": true,
+      "informal_statement": "(4a) If D <= n - 2 and d >= n - D - 1, then chi''(G) = D + 1. (4b) If D <= n - 2, d <= n - D - 2 and chi''(G) = D + 1, then J contains vertex-disjoint complete bipartite graphs K_{s_i,s_i}, s_i >= 2, with sum of (s_i - 1) at least n - D - 1 - d. Hence if D <= n - 2 and J has no 4-cycle, then chi''(G) = D + 1 if and only if d >= n - D - 1. For every fixed h >= 2 and all large n there is such a G with D = n - h, d = h - 2 and chi''(G) = D + 2. (4c) If D = n, then chi''(G) = n + 1 if and only if e(J) + nu(J) >= n, where nu is the matching number. (4d) For every D, d >= n implies chi''(G) = D + 1. [Theorem context: If the NP-hardness of three-dimensional matching (the hypothesis ThreeDimensionalMatchingHard) holds, then parts (1) to (7) hold with n_0 = max(10^12, 2 m_T), where m_T is the least number m_0 such that the conclusion of the theorem on triangle decompositions (TripartiteTriangleDecomposition, proved here) holds for gamma = 0.008 and all part sizes m >= m_0, for bipartite graphs G with nonempty sides of sizes a and b, N = max(a, b), maximum degree D and bipartite complement J, with N >= n_0 in every statement about all graphs. (1) If all degrees are at least 0.99 N, D <= q <= 1.01 N, and the sets P(v) of q - deg(v) of the q colours leave equally many vertices on the two sides to every colour, with at most N/70 vertices per side missing a colour outside a set of at most N/1000 exceptional colours, and with each exceptional colour left to no vertex or to at least N/20 vertices per side, then G has a proper edge colouring in which P(v) is exactly the set of colours absent at v. In the other parts G is near-complete, except for the first statement of (6b). (2) G is Type 1 if it has an absence system and Type 2 otherwise. (3) If a < b then G is Type 1, unless b = a+1 and D = a. In that case, if all vertices of A have degree D, then G is Type 1 exactly when a loopless digraph on B with no repeated arcs has out-degree and in-degree at each y equal to the number of non-neighbours of y in A; both outcomes occur for arbitrarily large N. (4) and (5a) For a = b = n with shortfall d = nD - e(G): D <= n-2 and d >= n-D-1 give Type 1; for D <= n-2 and d <= n-D-2 a Type 1 graph has disjoint K_{s_i,s_i} in J with the sum of the s_i - 1 at least n-D-1-d, and for D <= n-2 and J without 4-cycles Type 1 is equivalent to d >= n-D-1; for D = n Type 1 is equivalent to e(J) + nu(J) >= n; d >= n gives Type 1; for D = n-1, deficiencies of at most d/2 give Type 1. The examples of (4b) and (5b) exist for all large n, and no constant above 1/2 suffices in (5a). (5c) Deciding Type 1 is NP-complete for equal sides n >= n_0 and D = n-1, also when J has no cycle shorter than 10 and at most two vertices of degree above 3, and also when J has no cycle shorter than 10 and exactly two vertices of degree above 3. (6a) For every fixed h other than 1 it is in P for D = n-h. (6b) If J is k-regular with k <= n/100, then the total chromatic number is n-k+1 exactly when the vertices can be partitioned into at most n-k+1 sets that each induce a K_{s,s} with s >= 1 in J; for every real t with 0 < t < 1 deciding Type 1 is NP-complete when J is k-regular with k <= n^t. (7) The least number of colours of a proper edge colouring in which all vertices see different colour sets is the least k with binomial(k, j) >= n_j for all j, where n_j counts the vertices of degree j; for 2 <= a < 0.995 b it is D if exactly one vertex has degree D, and D+1 otherwise.]",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "lean_statement_sha256": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Clauses (4a), (4b), (4c), (4d), and the (4b) example clause of near_complete_bipartite_colouring match all subclaims verbatim for equal-sided near-complete graphs with N >= n0 (and an h-dependent threshold n1 for the square-free Type 2 examples), with all Nat subtractions guarded against truncation and subgraph copies via SimpleGraph.Copy. Lean proves near_complete_bipartite_colouring only under ThreeDimensionalMatchingHard (problem [SP1] of M. R. Garey and D. S. Johnson, 1979, via binder hM); the underlying proofs of these clauses (Gap.lean, Counting.lean, Examples.lean, FullDegree.lean) do not use hM."
+    },
+    {
+      "id": "C6",
+      "is_main": true,
+      "informal_statement": "(5a) If def(v) <= d/2 for every vertex v, then chi''(G) = D + 1. (5b) The constant 1/2 is best possible: for every even d >= 6 and all n large in terms of d there is a near-complete G with D = n - 1 and shortfall d in which one vertex has def(v) = d/2 + 3, all others have def(v) <= d/2, and chi''(G) = D + 2. [Theorem context: If the NP-hardness of three-dimensional matching (the hypothesis ThreeDimensionalMatchingHard) holds, then parts (1) to (7) hold with n_0 = max(10^12, 2 m_T), where m_T is the least number m_0 such that the conclusion of the theorem on triangle decompositions (TripartiteTriangleDecomposition, proved here) holds for gamma = 0.008 and all part sizes m >= m_0, for bipartite graphs G with nonempty sides of sizes a and b, N = max(a, b), maximum degree D and bipartite complement J, with N >= n_0 in every statement about all graphs. (1) If all degrees are at least 0.99 N, D <= q <= 1.01 N, and the sets P(v) of q - deg(v) of the q colours leave equally many vertices on the two sides to every colour, with at most N/70 vertices per side missing a colour outside a set of at most N/1000 exceptional colours, and with each exceptional colour left to no vertex or to at least N/20 vertices per side, then G has a proper edge colouring in which P(v) is exactly the set of colours absent at v. In the other parts G is near-complete, except for the first statement of (6b). (2) G is Type 1 if it has an absence system and Type 2 otherwise. (3) If a < b then G is Type 1, unless b = a+1 and D = a. In that case, if all vertices of A have degree D, then G is Type 1 exactly when a loopless digraph on B with no repeated arcs has out-degree and in-degree at each y equal to the number of non-neighbours of y in A; both outcomes occur for arbitrarily large N. (4) and (5a) For a = b = n with shortfall d = nD - e(G): D <= n-2 and d >= n-D-1 give Type 1; for D <= n-2 and d <= n-D-2 a Type 1 graph has disjoint K_{s_i,s_i} in J with the sum of the s_i - 1 at least n-D-1-d, and for D <= n-2 and J without 4-cycles Type 1 is equivalent to d >= n-D-1; for D = n Type 1 is equivalent to e(J) + nu(J) >= n; d >= n gives Type 1; for D = n-1, deficiencies of at most d/2 give Type 1. The examples of (4b) and (5b) exist for all large n, and no constant above 1/2 suffices in (5a). (5c) Deciding Type 1 is NP-complete for equal sides n >= n_0 and D = n-1, also when J has no cycle shorter than 10 and at most two vertices of degree above 3, and also when J has no cycle shorter than 10 and exactly two vertices of degree above 3. (6a) For every fixed h other than 1 it is in P for D = n-h. (6b) If J is k-regular with k <= n/100, then the total chromatic number is n-k+1 exactly when the vertices can be partitioned into at most n-k+1 sets that each induce a K_{s,s} with s >= 1 in J; for every real t with 0 < t < 1 deciding Type 1 is NP-complete when J is k-regular with k <= n^t. (7) The least number of colours of a proper edge colouring in which all vertices see different colour sets is the least k with binomial(k, j) >= n_j for all j, where n_j counts the vertices of degree j; for 2 <= a < 0.995 b it is D if exactly one vertex has degree D, and D+1 otherwise.]",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "lean_statement_sha256": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Clause (5a) uses exact rational inequality (G.deficiency v : Q) <= G.shortfall / 2 for equal-sided near-complete graphs with N >= n0 and D = n - 1; the two (5b) clauses give both the explicit even d >= 6 example family (with exact Nat division d / 2 under Even d) and the universal optimality clause over all real c > 1/2. Lean proves near_complete_bipartite_colouring only under ThreeDimensionalMatchingHard (problem [SP1] of M. R. Garey and D. S. Johnson, 1979, via binder hM); the underlying proofs of these clauses (FullDegreeHalf.lean, ExamplesStars.lean) do not use hM."
+    },
+    {
+      "id": "C7",
+      "is_main": true,
+      "informal_statement": "(5c) Deciding whether chi''(G) = D + 1 is NP-complete for near-complete G with equal sides n and D = n - 1. It stays NP-complete when J has no cycle of length less than 10 and all but two vertices have degree at most 3 in J.\" \"(6a) Fix an integer h >= 0 and consider near-complete G with equal sides n >= n_0 and D = n - h. If h is not 1, the type is computable in polynomial time. If h = 1, deciding it is NP-complete. (6b) If J is k-regular, 0 <= k <= n/100, then chi''(G) = n - k + 1 if and only if V(J) can be partitioned into at most n - k + 1 sets each inducing some K_{s,s}, s >= 1, in J. For each fixed real t with 0 < t < 1, deciding the type for k-regular J with k <= n^t is NP-complete. [Theorem context: If the NP-hardness of three-dimensional matching (the hypothesis ThreeDimensionalMatchingHard) holds, then parts (1) to (7) hold with n_0 = max(10^12, 2 m_T), where m_T is the least number m_0 such that the conclusion of the theorem on triangle decompositions (TripartiteTriangleDecomposition, proved here) holds for gamma = 0.008 and all part sizes m >= m_0, for bipartite graphs G with nonempty sides of sizes a and b, N = max(a, b), maximum degree D and bipartite complement J, with N >= n_0 in every statement about all graphs. (1) If all degrees are at least 0.99 N, D <= q <= 1.01 N, and the sets P(v) of q - deg(v) of the q colours leave equally many vertices on the two sides to every colour, with at most N/70 vertices per side missing a colour outside a set of at most N/1000 exceptional colours, and with each exceptional colour left to no vertex or to at least N/20 vertices per side, then G has a proper edge colouring in which P(v) is exactly the set of colours absent at v. In the other parts G is near-complete, except for the first statement of (6b). (2) G is Type 1 if it has an absence system and Type 2 otherwise. (3) If a < b then G is Type 1, unless b = a+1 and D = a. In that case, if all vertices of A have degree D, then G is Type 1 exactly when a loopless digraph on B with no repeated arcs has out-degree and in-degree at each y equal to the number of non-neighbours of y in A; both outcomes occur for arbitrarily large N. (4) and (5a) For a = b = n with shortfall d = nD - e(G): D <= n-2 and d >= n-D-1 give Type 1; for D <= n-2 and d <= n-D-2 a Type 1 graph has disjoint K_{s_i,s_i} in J with the sum of the s_i - 1 at least n-D-1-d, and for D <= n-2 and J without 4-cycles Type 1 is equivalent to d >= n-D-1; for D = n Type 1 is equivalent to e(J) + nu(J) >= n; d >= n gives Type 1; for D = n-1, deficiencies of at most d/2 give Type 1. The examples of (4b) and (5b) exist for all large n, and no constant above 1/2 suffices in (5a). (5c) Deciding Type 1 is NP-complete for equal sides n >= n_0 and D = n-1, also when J has no cycle shorter than 10 and at most two vertices of degree above 3, and also when J has no cycle shorter than 10 and exactly two vertices of degree above 3. (6a) For every fixed h other than 1 it is in P for D = n-h. (6b) If J is k-regular with k <= n/100, then the total chromatic number is n-k+1 exactly when the vertices can be partitioned into at most n-k+1 sets that each induce a K_{s,s} with s >= 1 in J; for every real t with 0 < t < 1 deciding Type 1 is NP-complete when J is k-regular with k <= n^t. (7) The least number of colours of a proper edge colouring in which all vertices see different colour sets is the least k with binomial(k, j) >= n_j for all j, where n_j counts the vertices of degree j; for 2 <= a < 0.995 b it is D if exactly one vertex has degree D, and D+1 otherwise.]",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "lean_statement_sha256": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Clauses (5c), (6a), and (6b) of near_complete_bipartite_colouring match every statement verbatim: NPComplete on FixedGap n0 1, SparseGapOne n0 (at most 2 vertices of degree > 3 in J), and SparseGapTwo n0 (exactly 2 vertices of degree > 3 in J); InP on FixedGap n0 h for all h != 1; the biclique-partition criterion for k-regular J with k <= a/100 without NearComplete; and NPComplete on RegularComplement n0 t for all real 0 < t < 1. Lean proves near_complete_bipartite_colouring only under ThreeDimensionalMatchingHard (problem [SP1] of M. R. Garey and D. S. Johnson, 1979, via binder hM), which is genuinely used by the NP-hardness proofs of (5c) and the second sentence of (6b), while (6a) for h != 1 and the first sentence of (6b) do not use hM."
+    },
+    {
+      "id": "C8",
+      "is_main": true,
+      "informal_statement": "Let G be near-complete, with no condition on |A|/|B|. Let n_j be the number of vertices of degree j and k(G) the least integer k with binomial(k, j) >= n_j for all j. Then the least number of colours in a proper edge colouring of G in which any two vertices see different colour sets is exactly k(G). If 2 <= |A| < 0.995|B|, this number is D when exactly one vertex has degree D, and D + 1 otherwise. [Theorem context: If the NP-hardness of three-dimensional matching (the hypothesis ThreeDimensionalMatchingHard) holds, then parts (1) to (7) hold with n_0 = max(10^12, 2 m_T), where m_T is the least number m_0 such that the conclusion of the theorem on triangle decompositions (TripartiteTriangleDecomposition, proved here) holds for gamma = 0.008 and all part sizes m >= m_0, for bipartite graphs G with nonempty sides of sizes a and b, N = max(a, b), maximum degree D and bipartite complement J, with N >= n_0 in every statement about all graphs. (1) If all degrees are at least 0.99 N, D <= q <= 1.01 N, and the sets P(v) of q - deg(v) of the q colours leave equally many vertices on the two sides to every colour, with at most N/70 vertices per side missing a colour outside a set of at most N/1000 exceptional colours, and with each exceptional colour left to no vertex or to at least N/20 vertices per side, then G has a proper edge colouring in which P(v) is exactly the set of colours absent at v. In the other parts G is near-complete, except for the first statement of (6b). (2) G is Type 1 if it has an absence system and Type 2 otherwise. (3) If a < b then G is Type 1, unless b = a+1 and D = a. In that case, if all vertices of A have degree D, then G is Type 1 exactly when a loopless digraph on B with no repeated arcs has out-degree and in-degree at each y equal to the number of non-neighbours of y in A; both outcomes occur for arbitrarily large N. (4) and (5a) For a = b = n with shortfall d = nD - e(G): D <= n-2 and d >= n-D-1 give Type 1; for D <= n-2 and d <= n-D-2 a Type 1 graph has disjoint K_{s_i,s_i} in J with the sum of the s_i - 1 at least n-D-1-d, and for D <= n-2 and J without 4-cycles Type 1 is equivalent to d >= n-D-1; for D = n Type 1 is equivalent to e(J) + nu(J) >= n; d >= n gives Type 1; for D = n-1, deficiencies of at most d/2 give Type 1. The examples of (4b) and (5b) exist for all large n, and no constant above 1/2 suffices in (5a). (5c) Deciding Type 1 is NP-complete for equal sides n >= n_0 and D = n-1, also when J has no cycle shorter than 10 and at most two vertices of degree above 3, and also when J has no cycle shorter than 10 and exactly two vertices of degree above 3. (6a) For every fixed h other than 1 it is in P for D = n-h. (6b) If J is k-regular with k <= n/100, then the total chromatic number is n-k+1 exactly when the vertices can be partitioned into at most n-k+1 sets that each induce a K_{s,s} with s >= 1 in J; for every real t with 0 < t < 1 deciding Type 1 is NP-complete when J is k-regular with k <= n^t. (7) The least number of colours of a proper edge colouring in which all vertices see different colour sets is the least k with binomial(k, j) >= n_j for all j, where n_j counts the vertices of degree j; for 2 <= a < 0.995 b it is D if exactly one vertex has degree D, and D+1 otherwise.]",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "lean_statement_sha256": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Clause (7) of near_complete_bipartite_colouring produces a single k that satisfies both G.IsCountingBound k and IsLeast {k | HasDistinguishingColouring G.graph k} k (comparing all distinct vertex pairs across both sides), and under 2 <= G.a and G.a < 995/1000 * G.b in Q gives k = G.maxDeg when G.degreeCount G.maxDeg = 1 and k = G.maxDeg + 1 otherwise. Lean proves near_complete_bipartite_colouring only under ThreeDimensionalMatchingHard (problem [SP1] of M. R. Garey and D. S. Johnson, 1979, via binder hM); the underlying proof of this clause (Distinguishing.lean) does not use hM."
+    },
+    {
+      "id": "C9",
+      "is_main": false,
+      "informal_statement": "For every finite simple bipartite graph G with nonempty sides, chi''(G) = D + 1 or chi''(G) = D + 2, and if chi''(G) = D + 1 then G has an absence system.",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.type_one_or_two",
+      "lean_statement_sha256": "33970700227f39c7c1a74f177c807557e353b694f7b011281178e11d2d674705",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "type_one_or_two proves both conjuncts unconditionally for every BipGraph G (finite simple bipartite graph with nonempty sides Fin G.a and Fin G.b), with no density, size, or external theorem hypothesis.",
+      "nonvacuous_witness": "AbsenceSystemsCharacteriseTypeTotalColouringNear.Sanity.type_one_or_two_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "is_main": false,
+      "informal_statement": "If D <= n - 2, d <= n - D - 2 and chi''(G) = D + 1, then J contains vertex-disjoint complete bipartite graphs K_{s_i,s_i}, s_i >= 2, with sum of (s_i - 1) at least n - D - 1 - d.",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.packing_of_type_one",
+      "lean_statement_sha256": "e78e8e52ec4ff201a2b5b3d289352d9c420ae683c78c6ddcd502034050ca1672",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "packing_of_type_one proves HasBicliquePacking G.compl.graph (G.a - G.maxDeg - 1 - G.shortfall) unconditionally for every equal-sided BipGraph G with G.chi = G.maxDeg + 1, without density, size, or external theorem hypotheses; whenever D <= n - 2 and d <= n - D - 2 the Nat subtraction does not truncate and equals the exact integer n - D - 1 - d >= 1, and outside that range it clamps to 0.",
+      "nonvacuous_witness": "AbsenceSystemsCharacteriseTypeTotalColouringNear.Sanity.packing_of_type_one_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "is_main": false,
+      "informal_statement": "For a bipartite graph with sides of equal size n, the shortfall nD - e(G) is the sum of the deficiencies D - deg(v) over A, and also over B.",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.shortfall_eq_sum",
+      "lean_statement_sha256": "ac0bae0506c30fec31e1b61ae87d24cefd529ce284c73bee0321a37d9944c877",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "shortfall_eq_sum proves unconditionally for every equal-sided BipGraph G (G.a = G.b) that G.shortfall equals both the sum of G.deficiency over Fin G.a and the sum of G.deficiency over Fin G.b, with non-truncating Nat subtractions and no density, size, or external theorem hypotheses.",
+      "nonvacuous_witness": "AbsenceSystemsCharacteriseTypeTotalColouringNear.Sanity.shortfall_eq_sum_nonvacuous"
+    },
+    {
+      "id": "C12a",
+      "is_main": false,
+      "informal_statement": "For every fixed h >= 2 and all large n there is such a G with D = n - h, d = h - 2 and chi''(G) = D + 2.",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.square_free_type_two_examples",
+      "lean_statement_sha256": "ddeda476475ead91a40d9aedd0c6b0ec95ea234180deb3a3b2eca1a888106aa0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "square_free_type_two_examples proves the (4b) example family unconditionally without any cited theorem: for every h >= 2 there exists n1 such that every n >= n1 admits a near-complete equal-sided BipGraph G of side n with maxDeg + h = n, shortfall = h - 2, SquareFree G.compl.graph, and chi = maxDeg + 2.",
+      "nonvacuous_witness": "AbsenceSystemsCharacteriseTypeTotalColouringNear.Sanity.square_free_type_two_examples_nonvacuous"
+    },
+    {
+      "id": "C12b",
+      "is_main": false,
+      "informal_statement": "For every even d >= 6 and all large n (depending on d) there is a near-complete graph with sides of size n, D = n-1 and shortfall d, in which one vertex has deficiency d/2+3, all others have deficiency at most d/2, and the total chromatic number is D+2.",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.half_deficiency_type_two_examples",
+      "lean_statement_sha256": "079cc851b258b7af367d01ef988c9714c9a276dbdb3becec21df988eac770f89",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "half_deficiency_type_two_examples proves the (5b) example family unconditionally without any cited theorem: for every even d >= 6 there exists n1 such that every n >= n1 admits a near-complete equal-sided BipGraph G of side n with maxDeg + 1 = n, shortfall = d, one vertex of deficiency d / 2 + 3, all other vertices of deficiency <= d / 2, and chi = maxDeg + 2.",
+      "nonvacuous_witness": "AbsenceSystemsCharacteriseTypeTotalColouringNear.Sanity.half_deficiency_type_two_examples_nonvacuous"
+    },
+    {
+      "id": "C13",
+      "is_main": true,
+      "informal_statement": "The absence-system criterion characterises when a sufficiently large near-complete bipartite graph admits a total colouring with one more colour than its maximum degree. [Theorem context: If the NP-hardness of three-dimensional matching (the hypothesis ThreeDimensionalMatchingHard) holds, then parts (1) to (7) hold with n_0 = max(10^12, 2 m_T), where m_T is the least number m_0 such that the conclusion of the theorem on triangle decompositions (TripartiteTriangleDecomposition, proved here) holds for gamma = 0.008 and all part sizes m >= m_0, for bipartite graphs G with nonempty sides of sizes a and b, N = max(a, b), maximum degree D and bipartite complement J, with N >= n_0 in every statement about all graphs. (1) If all degrees are at least 0.99 N, D <= q <= 1.01 N, and the sets P(v) of q - deg(v) of the q colours leave equally many vertices on the two sides to every colour, with at most N/70 vertices per side missing a colour outside a set of at most N/1000 exceptional colours, and with each exceptional colour left to no vertex or to at least N/20 vertices per side, then G has a proper edge colouring in which P(v) is exactly the set of colours absent at v. In the other parts G is near-complete, except for the first statement of (6b). (2) G is Type 1 if it has an absence system and Type 2 otherwise. (3) If a < b then G is Type 1, unless b = a+1 and D = a. In that case, if all vertices of A have degree D, then G is Type 1 exactly when a loopless digraph on B with no repeated arcs has out-degree and in-degree at each y equal to the number of non-neighbours of y in A; both outcomes occur for arbitrarily large N. (4) and (5a) For a = b = n with shortfall d = nD - e(G): D <= n-2 and d >= n-D-1 give Type 1; for D <= n-2 and d <= n-D-2 a Type 1 graph has disjoint K_{s_i,s_i} in J with the sum of the s_i - 1 at least n-D-1-d, and for D <= n-2 and J without 4-cycles Type 1 is equivalent to d >= n-D-1; for D = n Type 1 is equivalent to e(J) + nu(J) >= n; d >= n gives Type 1; for D = n-1, deficiencies of at most d/2 give Type 1. The examples of (4b) and (5b) exist for all large n, and no constant above 1/2 suffices in (5a). (5c) Deciding Type 1 is NP-complete for equal sides n >= n_0 and D = n-1, also when J has no cycle shorter than 10 and at most two vertices of degree above 3, and also when J has no cycle shorter than 10 and exactly two vertices of degree above 3. (6a) For every fixed h other than 1 it is in P for D = n-h. (6b) If J is k-regular with k <= n/100, then the total chromatic number is n-k+1 exactly when the vertices can be partitioned into at most n-k+1 sets that each induce a K_{s,s} with s >= 1 in J; for every real t with 0 < t < 1 deciding Type 1 is NP-complete when J is k-regular with k <= n^t. (7) The least number of colours of a proper edge colouring in which all vertices see different colour sets is the least k with binomial(k, j) >= n_j for all j, where n_j counts the vertices of degree j; for 2 <= a < 0.995 b it is D if exactly one vertex has degree D, and D+1 otherwise.]",
+      "lean_theorem": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "lean_statement_sha256": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Clause (2) of near_complete_bipartite_colouring gives the exact equivalence between HasAbsenceSystem and chi = maxDeg + 1 (with chi = maxDeg + 2 otherwise) for all near-complete bipartite graphs with N >= n0. Lean proves near_complete_bipartite_colouring only under ThreeDimensionalMatchingHard (problem [SP1] of M. R. Garey and D. S. Johnson, 1979, via binder hM); the underlying proof of this clause (type_one_iff in Main.lean) does not use hM."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.Balanced",
+      "kind": "nat_truncating_sub",
+      "justification": "G.absentA P c <= G.a and G.absentB P c <= G.b by Finset.card_filter_le on Fin G.a and Fin G.b, so neither Nat subtraction ever truncates."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.HasAbsenceSystem",
+      "kind": "nat_truncating_sub",
+      "justification": "G.deg v <= G.maxDeg < G.maxDeg + 1 for every vertex v in G.V, so G.maxDeg + 1 - G.deg v never truncates."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.HasMissingDigraph",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard is applied only to subsets of the finite types Fin G.b and Fin G.a, so it always equals exact finite cardinality."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.NearComplete",
+      "kind": "division_operator",
+      "justification": "1 / 100000 is exact division in Q with nonzero denominator 100000."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.NearComplete",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive: (1 - 1 / 100000 : Q) is subtraction in Q, not truncating Nat subtraction."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses",
+      "kind": "division_operator",
+      "justification": "All divisions (99 / 100, 101 / 100, G.N / 1000, G.N / 70, G.N / 20) are exact rational divisions in Q with fixed nonzero denominators."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses",
+      "kind": "nat_truncating_sub",
+      "justification": "Field maxDeg_le ensures G.deg v <= G.maxDeg <= q so q - G.deg v does not truncate, and G.absentA P c <= G.a ensures G.a - G.absentA P c does not truncate."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.mk",
+      "kind": "division_operator",
+      "justification": "Constructor of PaletteHypotheses; all divisions occur in Q with fixed nonzero denominators (100, 1000, 70, 20)."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.mk",
+      "kind": "nat_truncating_sub",
+      "justification": "Constructor of PaletteHypotheses; q - G.deg v is guarded by maxDeg_le (G.deg v <= G.maxDeg <= q) and G.a - G.absentA P c is guarded by absentA <= G.a."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.rec",
+      "kind": "division_operator",
+      "justification": "Recursor of PaletteHypotheses; inherits the exact Q divisions with nonzero denominators from the structure fields."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.rec",
+      "kind": "nat_truncating_sub",
+      "justification": "Recursor of PaletteHypotheses; inherits the non-truncating Nat subtractions q - G.deg v and G.a - G.absentA P c from the structure fields."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapOne",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard is applied to a subset of the finite vertex type G.compl.V = Fin G.a + Fin G.b, so it is exact finite cardinality."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapTwo",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard is applied to a subset of the finite vertex type G.compl.V = Fin G.a + Fin G.b, so it is exact finite cardinality."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.deficiency",
+      "kind": "nat_truncating_sub",
+      "justification": "G.deg v <= G.maxDeg for every v in G.V (Finset.le_sup), so G.maxDeg - G.deg v never truncates."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.deg",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard is applied to G.graph.neighborSet v, a subset of the finite type G.V = Fin G.a + Fin G.b, so it is exact finite cardinality."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.degreeCount",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard is applied to a subset of the finite type G.V = Fin G.a + Fin G.b, so it is exact finite cardinality."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.edgeCount",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard is applied to G.graph.edgeSet, a subset of the finite type Sym2 G.V, so it is exact finite cardinality."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.maxDeg",
+      "kind": "junk_value_api",
+      "justification": "Finset.univ on G.V = Fin G.a + Fin G.b is nonempty because BipGraph carries a_pos : 0 < a (and b_pos : 0 < b), so Finset.sup attains the genuine maximum vertex degree."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.shortfall",
+      "kind": "nat_truncating_sub",
+      "justification": "In any bipartite graph G, G.edgeCount equals the sum of G.deg (Sum.inl x) over Fin G.a, which is at most G.a * G.maxDeg, so G.a * G.maxDeg - G.edgeCount never truncates."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePacking",
+      "kind": "nat_truncating_sub",
+      "justification": "The conjunct (forall i, 2 <= s i) guarantees s i - 1 >= 1 for every index i, so s i - 1 never truncates."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TriangleThreshold",
+      "kind": "division_operator",
+      "justification": "24 / 25 is exact division in R with nonzero denominator 25."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.half_deficiency_type_two_examples",
+      "kind": "division_operator",
+      "justification": "The Nat division d / 2 is guarded by the hypothesis hd : Even d, so it is exact division by 2 with no remainder."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.matchingNumber",
+      "kind": "junk_value_api",
+      "justification": "In all theorems of Challenge.lean, matchingNumber is applied to the finite graph G.compl.graph, where the set of matching sizes contains 0 and is bounded above by Fintype.card (Sym2 G.compl.V), so sSup attains the genuine maximum."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "kind": "division_operator",
+      "justification": "Nat division d / 2 is guarded by Even d; all other divisions (G.shortfall / 2, G.a / 100, 995 / 1000 in Q, and 1 / 2 in R) are exact field divisions with nonzero denominators."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+      "kind": "nat_truncating_sub",
+      "justification": "Every Nat subtraction is guarded by explicit hypotheses: G.maxDeg + 2 <= G.a guards G.a - G.maxDeg - 1 and G.a - G.maxDeg - 2; G.shortfall <= G.a - G.maxDeg - 2 guards G.a - G.maxDeg - 1 - G.shortfall; 2 <= h guards h - 2; and (k : Q) <= G.a / 100 guards G.a - k + 1."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.packing_of_type_one",
+      "kind": "nat_truncating_sub",
+      "justification": "In the unconditional theorem packing_of_type_one, G.a - G.maxDeg - 1 - G.shortfall is non-truncating whenever D <= n - 2 and d <= n - D - 2, and intentionally clamps to 0 otherwise (where the empty packing r = 0 witnesses HasBicliquePacking H 0), as documented in Challenge.lean and the informal claim ledger."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard is applied to a subset of the finite type Fin m, so it always equals exact finite cardinality."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.square_free_type_two_examples",
+      "kind": "nat_truncating_sub",
+      "justification": "The Nat subtraction h - 2 is guarded by the hypothesis hh : 2 <= h, so it never truncates."
+    },
+    {
+      "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.totalChromaticNumber",
+      "kind": "junk_value_api",
+      "justification": "In all theorems of Challenge.lean, totalChromaticNumber is applied to finite graphs G.graph, where exists_colouring_add_two establishes nonemptiness of the set of feasible colour counts, so sInf attains the genuine minimum."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.degreeCount",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 1 (vertex degree); stated in the problem statement, part (7), as n_j.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G and j : Nat, defined as the Set.ncard of {v : G.V | G.deg v = j}, counting vertices of degree j across both sides of G. Because G.V = Fin G.a + Fin G.b is finite, Set.ncard is exact finite cardinality. The definition imposes no bound on j."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.deg",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 1 (degree of a vertex); stated in the problem statement (Context) as deg(v).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G and vertex v : G.V, defined as (G.graph.neighborSet v).ncard. Because G.V = Fin G.a + Fin G.b is finite, the neighbor set is finite and Set.ncard returns its exact cardinality."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.graph",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 1 (bipartite simple graph); stated in the problem statement (Context).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps a BipGraph G to a SimpleGraph on G.V via SimpleGraph.fromRel, joining Sum.inl x and Sum.inr y (symmetrically) precisely when G.adj x y holds, with no edges within Fin G.a or within Fin G.b."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 1 (finite simple bipartite graph); stated in the problem statement (Context).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Structure with natural numbers a and b, proofs a_pos : 0 < a and b_pos : 0 < b ensuring both sides are nonempty, and a cross-adjacency predicate adj : Fin a -> Fin b -> Prop. The structure itself imposes no degree, density, or side-size equality hypothesis."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.V",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 1 (vertex set of a bipartite graph); stated in the problem statement (Context).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Abbreviation defining the vertex type of a BipGraph G as the disjoint sum Fin G.a + Fin G.b, with left side Fin G.a and right side Fin G.b."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.HasDistinguishingColouring",
+      "discipline": "tcs",
+      "canonical_reference": "Burris and Schelp, Vertex-distinguishing proper edge-colourings (1997); stated in the problem statement, part (7).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any type V, simple graph H : SimpleGraph V, and k : Nat, asserts existence of g : H.edgeSet -> Fin k satisfying IsProperEdgeColouring H g such that seen H g u != seen H g v for all distinct u, v : V. The definition imposes no finiteness hypothesis on V and no lower bound on k (k = 0 is allowed by the signature)."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.seen",
+      "discipline": "tcs",
+      "canonical_reference": "Burris and Schelp, Vertex-distinguishing proper edge-colourings (1997) (incident colour set); stated in the problem statement (Context).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any types V and C, simple graph H : SimpleGraph V, edge colouring g : H.edgeSet -> C, and vertex v : V, defined as the set {c : C | exists e : H.edgeSet, v in e and g e = c} of colours appearing on edges incident to v."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.IsProperEdgeColouring",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 5 (proper edge colouring); stated in the problem statement (Context).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any types V and C, simple graph H : SimpleGraph V, and map g : H.edgeSet -> C, states that any two distinct edges e, e' in H.edgeSet sharing a vertex v have g e != g e'. No finiteness assumption is placed on V or C."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.IsCountingBound",
+      "discipline": "tcs",
+      "canonical_reference": "Burris and Schelp, Vertex-distinguishing proper edge-colourings (1997) (counting lower bound); stated in the problem statement, part (7), as k(G).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G and k : Nat, asserts IsLeast {k : Nat | forall j, G.degreeCount j <= k.choose j} k, using Nat.choose (which equals 0 when j > k). The definition itself imposes no lower bound on k."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.RegularComplement",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement, part (6b).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on n0 : Nat, t : Real, and BipGraph G requiring G.NearComplete, G.a = G.b, n0 <= G.a, and existence of k : Nat such that every vertex v of G.compl has G.compl.deg v = k and (k : Real) <= (G.a : Real) ^ t. The definition itself does not assume 0 < t < 1 or any lower bound on n0; near_complete_bipartite_colouring assumes 0 < t and t < 1 and supplies n0."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.compl",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 1 (bipartite complement); stated in the problem statement (Context) as J.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, returns the BipGraph on the same sides Fin G.a and Fin G.b (with the same proofs G.a_pos and G.b_pos) whose cross-adjacency relation is fun x y => not G.adj x y."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.NearComplete",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement (Context and main setup) with eps = 10^(-5).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, states in exact rational arithmetic (Q, with nonzero denominator 100000) that (1 - 1 / 100000) * G.b <= G.deg (Sum.inl x) for all x : Fin G.a and (1 - 1 / 100000) * G.a <= G.deg (Sum.inr y) for all y : Fin G.b."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePartition",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement, part (6b).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a Fintype V with DecidableEq V, simple graph H : SimpleGraph V, and m : Nat, asserts existence of a Finpartition Q of Finset.univ with Q.parts.card <= m such that each part U in Q.parts induces a graph isomorphic (via SimpleGraph.Iso) to completeBipartiteGraph (Fin s) (Fin s) for some s >= 1. The definition places no lower bound on m."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.InP",
+      "discipline": "tcs",
+      "canonical_reference": "M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of NP-Completeness (1979), Chapter 2 (class P); stated in the problem statement (Context and part (6a)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a type alpha, bit-string encoding enc : alpha -> List Bool, and predicate P : alpha -> Prop, asserts existence of V : alpha -> Bool computable in polynomial time by a multi-stack Turing machine (Turing.TM2ComputableInPolyTime enc Computability.encodeBool V) such that P a <-> V a = true for all a : alpha."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapTwo",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement, part (5c) (exact-two reading of all but two vertices having degree at most 3 in J).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on n0 : Nat and BipGraph G requiring SparseGapOne n0 G and {v | 3 < G.compl.deg v}.ncard = 2. Because G.compl.V is finite, Set.ncard is exact cardinality. The definition imposes no lower bound on n0; near_complete_bipartite_colouring supplies n0."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapOne",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement, part (5c) (at-most-two reading of all but two vertices having degree at most 3 in J).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on n0 : Nat and BipGraph G requiring FixedGap n0 1 G, every cycle c in G.compl.graph to satisfy 10 <= c.length, and {v | 3 < G.compl.deg v}.ncard <= 2. Because G.compl.V is finite, Set.ncard is exact cardinality. The definition imposes no lower bound on n0; near_complete_bipartite_colouring supplies n0."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.FixedGap",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement, parts (5c) and (6a).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on n0 h : Nat and BipGraph G requiring G.NearComplete, G.a = G.b, n0 <= G.a, and G.maxDeg + h = G.a. The definition imposes no constraint on n0 or h; near_complete_bipartite_colouring supplies n0 and quantifies over h."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.maxDeg",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 1 (maximum degree); stated in the problem statement (Context) as D.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, defined as Finset.univ.sup G.deg over G.V = Fin G.a + Fin G.b. Because G.a_pos : 0 < G.a makes Finset.univ nonempty and finite, Finset.sup returns the genuine maximum vertex degree rather than the empty-set default 0."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.TypeOneIn",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement (Context: deciding whether G is Type 1 on a promised class).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a predicate K : BipGraph -> Prop and subtype element G : {G : BipGraph // K G}, defined as G.1.chi = G.1.maxDeg + 1."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.chi",
+      "discipline": "tcs",
+      "canonical_reference": "H. P. Yap, Total Colourings of Graphs, Lecture Notes in Mathematics 1623 (1996); stated in the problem statement (Context) as chi''(G).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, defined as totalChromaticNumber G.graph. Because G.V is finite, the underlying set of feasible colour counts is nonempty (established by type_one_or_two), so the sInf in totalChromaticNumber attains the genuine minimum."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.totalChromaticNumber",
+      "discipline": "tcs",
+      "canonical_reference": "H. P. Yap, Total Colourings of Graphs, Lecture Notes in Mathematics 1623 (1996); stated in the problem statement (Context) as chi''(G).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any type V and simple graph H : SimpleGraph V, defined as sInf {k : Nat | exists (f : V -> Fin k) (g : H.edgeSet -> Fin k), IsTotalColouring H f g}. On an arbitrary infinite V where the set may be empty, Lean's Nat sInf returns 0; for finite BipGraph graphs, type_one_or_two shows the set is nonempty and totalChromaticNumber equals maxDeg + 1 or maxDeg + 2."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.IsTotalColouring",
+      "discipline": "tcs",
+      "canonical_reference": "H. P. Yap, Total Colourings of Graphs, Lecture Notes in Mathematics 1623 (1996); stated in the problem statement (Context).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any types V and C, simple graph H : SimpleGraph V, vertex colouring f : V -> C, and edge colouring g : H.edgeSet -> C, requires adjacent vertices to receive distinct colours under f, IsProperEdgeColouring H g, and f v not in seen H g v for all v : V. No finiteness assumption is placed on V or C."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encodeIn",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement (Context: promised-class instance encoding).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a predicate K : BipGraph -> Prop and G : {G : BipGraph // K G}, returns G.1.encode, restricting the bit-string encoding of BipGraph to the subtype satisfying K."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.encode",
+      "discipline": "tcs",
+      "canonical_reference": "M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of NP-Completeness (1979), Chapter 2 (reasonable graph encoding); stated in the problem statement (Context).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps a BipGraph G to a List Bool consisting of G.a copies of true, false, G.b copies of true, false, and the flattened G.a x G.b boolean adjacency table row by row (using Classical decidability of G.adj)."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.NPComplete",
+      "discipline": "tcs",
+      "canonical_reference": "M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of NP-Completeness (1979), Chapter 2 (NP-completeness); stated in the problem statement (Context and parts (5c), (6a), (6b)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a type alpha, encoding enc : alpha -> List Bool, and predicate P : alpha -> Prop, defined as the conjunction InNP enc P and NPHard enc P."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.NPHard",
+      "discipline": "tcs",
+      "canonical_reference": "M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of NP-Completeness (1979), Chapter 2 (polynomial-time many-one reduction and NP-hardness); stated in the problem statement (Context).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a type alpha, encoding enc : alpha -> List Bool, and predicate P : alpha -> Prop, states that every language L : List Bool -> Prop satisfying InNP id L admits a map f : List Bool -> alpha computable in polynomial time (Turing.TM2ComputableInPolyTime id enc f) with L x <-> P (f x) for all x : List Bool."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.InNP",
+      "discipline": "tcs",
+      "canonical_reference": "M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of NP-Completeness (1979), Chapter 2 (class NP); stated in the problem statement (Context).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a type alpha, encoding enc : alpha -> List Bool, and predicate P : alpha -> Prop, asserts existence of a polynomial p : Polynomial Nat and verifier V : alpha x List Bool -> Bool computable in polynomial time on pairCode (enc a.1) a.2 such that P a holds iff some c : List Bool with c.length <= p.eval (enc a).length satisfies V (a, c) = true."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.pairCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work (standard self-delimiting bit-string pairing); supports the verifier input encoding in InNP.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps two bit strings x, c : List Bool to (x.flatMap fun b => [true, b]) ++ false :: c, prefixing each bit of x with true and terminating x with false before appending c."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.deficiency",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement (setup of parts (4)-(6)) as def(v).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G and vertex v : G.V, defined as G.maxDeg - G.deg v using Nat subtraction. Because G.deg v <= G.maxDeg for every v : G.V, the subtraction never truncates."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.matchingNumber",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 2 (matching number); stated in the problem statement (Context and part (4c)) as nu(H).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any type V and simple graph H : SimpleGraph V, defined as sSup of cardinalities of finite matchings M : Finset (Sym2 V) contained in H.edgeSet. On an infinite V with arbitrarily large finite matchings, the set is unbounded above and Lean's Nat sSup returns 0; for finite BipGraph graphs in near_complete_bipartite_colouring, the set is finite and contains 0, so sSup attains the maximum."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.edgeCount",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 1 (number of edges); stated in the problem statement (Context) as e(H).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, defined as G.graph.edgeSet.ncard. Because Sym2 G.V is finite for G.V = Fin G.a + Fin G.b, G.graph.edgeSet is finite and Set.ncard returns its exact cardinality."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.SquareFree",
+      "discipline": "tcs",
+      "canonical_reference": "R. Diestel, Graph Theory, Chapter 1 (4-cycle-free / C_4-free graph); stated in the problem statement, part (4b).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any type V and simple graph H : SimpleGraph V, states that every cycle c : H.Walk v v satisfying c.IsCycle has c.length != 4. No finiteness hypothesis is placed on V."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePacking",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement, part (4b).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any type V, simple graph H : SimpleGraph V, and target t : Nat, asserts existence of r : Nat, s : Fin r -> Nat with 2 <= s i, and pairwise vertex-disjoint subgraph copies phi i : SimpleGraph.Copy (completeBipartiteGraph (Fin (s i)) (Fin (s i))) H such that t <= sum_i (s i - 1). Because 2 <= s i, s i - 1 never truncates; r = 0 is allowed, so t = 0 holds trivially without any positivity assumption on t."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.shortfall",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement (setup of parts (4)-(6)) as d = nD - e(G).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any BipGraph G, defined as G.a * G.maxDeg - G.edgeCount using Nat subtraction. Because G.edgeCount <= G.a * G.maxDeg holds in every bipartite graph, the subtraction never truncates. The definition itself does not assume G.a = G.b; equal sides are assumed in shortfall_eq_sum, packing_of_type_one, and the equal-side clauses of near_complete_bipartite_colouring."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.HasMissingDigraph",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work (standard simple loopless directed graph, R. Diestel, Graph Theory, Chapter 1); stated in the problem statement, part (3).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, asserts existence of R : Digraph (Fin G.b) with no loops (forall y, not R.Adj y y; opposite arcs allowed, repeated arcs disallowed) such that for every y : Fin G.b both {z | R.Adj y z}.ncard and {z | R.Adj z y}.ncard equal {x | not G.adj x y}.ncard. All sets are subsets of finite types Fin G.b or Fin G.a, so Set.ncard is exact. The definition itself does not assume G.b = G.a + 1 or G.maxDeg = G.a; clause (3) of near_complete_bipartite_colouring assumes those."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.HasAbsenceSystem",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement (Context and part (2)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, asserts existence of P : G.V -> Finset (Fin (G.maxDeg + 1)) and f : G.V -> Fin (G.maxDeg + 1) such that (P v).card = G.maxDeg + 1 - G.deg v, adjacent vertices have distinct f-values, f v in P v for all v, and G.Balanced P. No edge colouring appears in the definition, and G.deg v <= G.maxDeg ensures G.maxDeg + 1 - G.deg v never truncates."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.Balanced",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement (Context and part (1)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, q : Nat, and P : G.V -> Finset (Fin q), states that G.a - G.absentA P c = G.b - G.absentB P c for every c : Fin q. Since absentA P c <= G.a and absentB P c <= G.b, neither Nat subtraction truncates. The definition imposes no lower bound on q (for q = 0 the universal quantifier over Fin 0 holds vacuously)."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.absentB",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement, part (1), as |B_c|.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, q : Nat, P : G.V -> Finset (Fin q), and c : Fin q, defined as the cardinality of {y : Fin G.b | c in P (Sum.inr y)} via Finset.univ.filter."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.absentA",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement, part (1), as |A_c|.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, q : Nat, P : G.V -> Finset (Fin q), and c : Fin q, defined as the cardinality of {x : Fin G.a | c in P (Sum.inl x)} via Finset.univ.filter."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.RealisesAbsences",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement, part (1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, q : Nat, and P : G.V -> Finset (Fin q), asserts existence of g : G.graph.edgeSet -> Fin q satisfying IsProperEdgeColouring G.graph g such that c in P v <-> c not in seen G.graph g v for all v : G.V and c : Fin q. The definition imposes no lower bound on q."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement, part (1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Prop-valued structure on BipGraph G, q : Nat, and P : G.V -> Finset (Fin q) packaging deg_ge ((99/100 : Q) * G.N <= G.deg v), maxDeg_le (G.maxDeg <= q), le_N ((q : Q) <= 101/100 * G.N), card_eq ((P v).card = q - G.deg v), balanced (G.Balanced P), and exceptions (X : Finset (Fin q) of size <= G.N / 1000 in Q with absent counts <= G.N / 70 outside X and G.a - absentA P c equal to 0 or >= G.N / 20 in X). All divisions are in Q with nonzero denominators, and maxDeg_le plus absentA <= G.a ensure neither Nat subtraction truncates."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.N",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work; stated in the problem statement (main setup) as N = max(|A|, |B|).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a BipGraph G, defined as max G.a G.b."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TriangleThreshold",
+      "discipline": "tcs",
+      "canonical_reference": "B. Barber, D. Kühn, A. Lo, D. Osthus and A. Taylor, Clique decompositions of multipartite graphs and completion of Latin squares, arXiv:1603.01043, Theorem 1.2(i); stated in the proof (Setting and tools) as m_T(gamma).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on gamma : Real and m0 : Nat stating that for every m >= m0 and every 3-partite simple graph H on Fin 3 x Fin m whose vertices have equal partDegree into the two other parts and partDegree >= (24 / 25 + gamma) * m in R (exact division by 25), there exists T with IsTriangleDecomposition H T. The definition itself does not assume 0 < gamma; near_complete_bipartite_colouring evaluates it at gamma = 0.008."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.IsTriangleDecomposition",
+      "discipline": "tcs",
+      "canonical_reference": "B. Barber, D. Kühn, A. Lo, D. Osthus and A. Taylor, Clique decompositions of multipartite graphs and completion of Latin squares, arXiv:1603.01043, Section 1; stated in the proof (Setting and tools).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any type V, simple graph H : SimpleGraph V, and T : Set (Finset V), requires every t in T to satisfy H.IsNClique 3 t and every edge H.Adj u v to belong to a unique t in T containing both u and v. No finiteness hypothesis is placed on V."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree",
+      "discipline": "tcs",
+      "canonical_reference": "B. Barber, D. Kühn, A. Lo, D. Osthus and A. Taylor, Clique decompositions of multipartite graphs and completion of Latin squares, arXiv:1603.01043, Section 1 (partite degree); stated in the proof (Setting and tools).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For m : Nat, simple graph H : SimpleGraph (Fin 3 x Fin m), vertex v : Fin 3 x Fin m, and part index j : Fin 3, defined as {y : Fin m | H.Adj v (j, y)}.ncard. Because Fin m is finite, Set.ncard returns exact finite cardinality. The definition imposes no lower bound on m."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.ThreeDimensionalMatchingHard",
+      "discipline": "tcs",
+      "canonical_reference": "M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of NP-Completeness (1979), Problem [SP1] (THREE-DIMENSIONAL MATCHING); stated in the proof, Section 6.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as NPHard TripleSystem.encode TripleSystem.HasMatching, asserting that deciding existence of a 3-dimensional matching under TripleSystem.encode is NP-hard."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem.HasMatching",
+      "discipline": "tcs",
+      "canonical_reference": "M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of NP-Completeness (1979), Problem [SP1] (THREE-DIMENSIONAL MATCHING); stated in the proof, Section 6.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a TripleSystem S, asserts existence of M : Finset (Fin S.q x Fin S.q x Fin S.q) with M.card = S.q such that every triple in M satisfies S.mem and distinct triples in M differ in all three coordinates. For S.q = 0, the empty Finset witnesses HasMatching."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem",
+      "discipline": "tcs",
+      "canonical_reference": "M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of NP-Completeness (1979), Problem [SP1] (THREE-DIMENSIONAL MATCHING); stated in the proof, Section 6.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Structure packaging a natural number q (with no positivity hypothesis, so q = 0 is allowed) and a ternary predicate mem : Fin q -> Fin q -> Fin q -> Prop specifying the given triples."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripleSystem.encode",
+      "discipline": "tcs",
+      "canonical_reference": "M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of NP-Completeness (1979), Chapter 2 and Problem [SP1]; stated in the proof, Section 6.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps a TripleSystem S to a List Bool consisting of S.q copies of true, false, and the flattened S.q x S.q x S.q boolean indicator table of S.mem (using Classical decidability of S.mem), of length S.q + 1 + S.q ^ 3."
+    },
+    {
+      "decl": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TripartiteTriangleDecomposition",
+      "discipline": "tcs",
+      "canonical_reference": "B. Barber, D. Kühn, A. Lo, D. Osthus and A. Taylor, Clique decompositions of multipartite graphs and completion of Latin squares, arXiv:1603.01043, Theorem 1.2(i) (for triangles); stated in the proof (Setting and tools).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Proposition stating that for every real gamma > 0 there exists a natural number m0 satisfying TriangleThreshold gamma m0."
+    }
+  ],
+  "external_hypotheses": [
+    {
+      "citation": "Problem [SP1], THREE-DIMENSIONAL MATCHING, in M. R. Garey and D. S. Johnson (1979), Computers and Intractability: A Guide to the Theory of NP-Completeness",
+      "class": "external_literature_not_in_mathlib",
+      "name": "AbsenceSystemsCharacteriseTypeTotalColouringNear.ThreeDimensionalMatchingHard"
+    }
+  ],
+  "open_problems": []
+}

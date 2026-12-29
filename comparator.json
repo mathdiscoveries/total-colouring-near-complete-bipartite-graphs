@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+    "AbsenceSystemsCharacteriseTypeTotalColouringNear.type_one_or_two",
+    "AbsenceSystemsCharacteriseTypeTotalColouringNear.shortfall_eq_sum",
+    "AbsenceSystemsCharacteriseTypeTotalColouringNear.packing_of_type_one",
+    "AbsenceSystemsCharacteriseTypeTotalColouringNear.square_free_type_two_examples",
+    "AbsenceSystemsCharacteriseTypeTotalColouringNear.half_deficiency_type_two_examples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

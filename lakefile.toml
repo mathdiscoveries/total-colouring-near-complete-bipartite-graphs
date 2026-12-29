@@ -1,0 +1,38 @@
+name = "AbsenceSystemsCharacteriseTypeTotalColouringNear"
+version = "0.1.0"
+defaultTargets = ["AbsenceSystemsCharacteriseTypeTotalColouringNear", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "AbsenceSystemsCharacteriseTypeTotalColouringNear"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+# Public proof files, Apache-2.0, each with its LICENSE: see README.md.
+[[lean_lib]]
+name = "BKLOT"
+globs = ["BKLOT.+"]
+
+[[lean_lib]]
+name = "PartiteFractional"
+globs = ["PartiteFractional.+"]
+
+[[lean_lib]]
+name = "ErdosPaperI"
+globs = ["ErdosPaperI.+"]
+
+[[lean_lib]]
+name = "LeanPool"
+globs = ["LeanPool.+"]

@@ -1,0 +1,184 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Absence systems characterise Type 1 total colouring of near-complete bipartite graphs",
+  "description": "A bipartite graph with maximum degree D has a total colouring with D+1 colours (Type 1), or needs D+2 (Type 2). Let N be the size of the larger side, at least an absolute constant, and let every vertex be adjacent to at least 1-10^(-5) of the opposite side. The graph is Type 1 exactly when it has an absence system: sets P(v) of D+1-deg(v) of D+1 colours, each colour outside equally many P(v) on both sides, and a proper vertex colouring chosen from them. Consequences are criteria for unequal and for equal sides, NP-completeness when D is one less than the side size n, polynomial time for every other fixed n-D, and the least number of colours of an edge colouring that distinguishes all vertices. The NP-hardness of three-dimensional matching (Garey and Johnson) is a hypothesis. Triangle decompositions (Barber, Kühn, Lo, Osthus, Taylor) are proved via J. P. Traverso Gianini's Lean code. Lean proves 6 of 6 compared theorems, one under this hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "total colouring",
+    "bipartite graphs",
+    "edge colouring",
+    "vertex-distinguishing edge colouring",
+    "NP-completeness",
+    "math.CO",
+    "cs.CC",
+    "cs.DM",
+    "MSC 2020: 05C15",
+    "MSC 2020: 05C70",
+    "MSC 2020: 68Q17",
+    "MSC 2020: 68Q25"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25759221",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/total-colouring-near-complete-bipartite-graphs",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1603.01043",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2609.37877",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://github.com/jtraverso/triangle-decompositions-tripartite",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/jtraverso/fractional-triangle-decompositions-tripartite",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/jtraverso/erdos81-fractional-split-profiles",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/jtraverso/dross-fractional-triangle-decomposition",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://zbmath.org/3639144",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1016/0095-8956(91)90085-X",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24991019",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0012-365X(98)00118-6",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/mathdiscoveries/vizing-total-coloring",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://dml.cz/handle/10338.dmlcz/136662",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2611.32763",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1510.08998",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/S0012-365X(97)00160-X",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://zbmath.org/4108788",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1016/0012-365X(92)00058-Y",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2606.21534",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.disopt.2024.100865",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/jctb.1999.1902",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/(SICI)1097-0118(199710)26:2<73::AID-JGT2>3.0.CO;2-C",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2512.10827",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/S0095-8956(03)00073-X",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0012-365X(00)00428-3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1112/jlms/s1-42.1.226",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2612.00306",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1080/09728600.2023.2187960",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BFb0092895",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

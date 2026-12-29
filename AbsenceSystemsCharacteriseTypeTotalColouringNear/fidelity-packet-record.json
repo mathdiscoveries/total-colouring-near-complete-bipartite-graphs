@@ -1,0 +1,226 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "1fe97fde1545e3d93ad8bc6311db301a30f6072fdecf228d2658c7b5ef230445",
+    "lake-manifest.json": "015871a957322dafb155138ba7ce5a67ccb4287fd632cff45b9c4a64aa60ee59",
+    "lakefile.toml": "3c43929f0bf8f031931419a67b838c2c293cfc8e6309252329ecf4cf35c023b7",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "3f28d9046f7c186b2ebdea20a54b7d7a0225e9e30cdf5787057e49bb14a88f84",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.Balanced",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.HasAbsenceSystem",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.HasMissingDigraph",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.NearComplete",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.mk",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.mk",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.rec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.PaletteHypotheses.rec",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapOne",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.SparseGapTwo",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.deficiency",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.deg",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.degreeCount",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.edgeCount",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.maxDeg",
+        "details": [
+          "Finset.sup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph.shortfall",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.HasBicliquePacking",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.TriangleThreshold",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.half_deficiency_type_two_examples",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.matchingNumber",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Rat",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.packing_of_type_one",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.partDegree",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.square_free_type_two_examples",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AbsenceSystemsCharacteriseTypeTotalColouringNear.totalChromaticNumber",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.half_deficiency_type_two_examples": "∃ (d : ℕ) (_ : Even d) (_ : 6 ≤ d), True",
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring": "∃ (_ : AbsenceSystemsCharacteriseTypeTotalColouringNear.ThreeDimensionalMatchingHard), True",
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.packing_of_type_one": "∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) (_ : G.a = G.b) (_ : G.chi = G.maxDeg + 1), True",
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.shortfall_eq_sum": "∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph) (_ : G.a = G.b), True",
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.square_free_type_two_examples": "∃ (h : ℕ) (_ : 2 ≤ h), True",
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.type_one_or_two": "∃ (G : AbsenceSystemsCharacteriseTypeTotalColouringNear.BipGraph), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.half_deficiency_type_two_examples": "079cc851b258b7af367d01ef988c9714c9a276dbdb3becec21df988eac770f89",
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.near_complete_bipartite_colouring": "9b3f56442977b617565293b171576b21570f21aa62f0a9eeaae2c49d4cd2b581",
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.packing_of_type_one": "e78e8e52ec4ff201a2b5b3d289352d9c420ae683c78c6ddcd502034050ca1672",
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.shortfall_eq_sum": "ac0bae0506c30fec31e1b61ae87d24cefd529ce284c73bee0321a37d9944c877",
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.square_free_type_two_examples": "ddeda476475ead91a40d9aedd0c6b0ec95ea234180deb3a3b2eca1a888106aa0",
+      "AbsenceSystemsCharacteriseTypeTotalColouringNear.type_one_or_two": "33970700227f39c7c1a74f177c807557e353b694f7b011281178e11d2d674705"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "AbsenceSystemsCharacteriseTypeTotalColouringNear"
+}
