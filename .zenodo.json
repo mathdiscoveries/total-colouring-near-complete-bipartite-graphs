@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Absence systems characterise Type 1 total colouring of near-complete bipartite graphs",
+  "title": "Total colouring of near-complete bipartite graphs",
   "description": "A bipartite graph with maximum degree D has a total colouring with D+1 colours (Type 1), or needs D+2 (Type 2). Let N be the size of the larger side, at least an absolute constant, and let every vertex be adjacent to at least 1-10^(-5) of the opposite side. The graph is Type 1 exactly when it has an absence system: sets P(v) of D+1-deg(v) of D+1 colours, each colour outside equally many P(v) on both sides, and a proper vertex colouring chosen from them. Consequences are criteria for unequal and for equal sides, NP-completeness when D is one less than the side size n, polynomial time for every other fixed n-D, and the least number of colours of an edge colouring that distinguishes all vertices. The NP-hardness of three-dimensional matching (Garey and Johnson) is a hypothesis. Triangle decompositions (Barber, Kühn, Lo, Osthus, Taylor) are proved via J. P. Traverso Gianini's Lean code. Lean proves 6 of 6 compared theorems, one under this hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",

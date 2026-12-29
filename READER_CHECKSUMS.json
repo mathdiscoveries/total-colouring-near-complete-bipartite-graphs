@@ -28,25 +28,25 @@
     },
     {
       "path": "CITATION.cff",
-      "source_sha256": "6e0849145ec4b5ebd4745757f98997f5470f120006f4d738e3cc81bd45adc5dd",
+      "source_sha256": "6fe39089a3476ff861208b964f7bf579dc43f39c00402be623e040ae88ba488e",
       "source_lines": 10,
-      "reader_sha256": "4a9a0ea4a1882b29e5908397c4c4f99e5b76dc582ae3e65e70c9ba11f2d9a433",
+      "reader_sha256": "8ed37ffad2955b3bf287ea824067a7e723237be5a133ca1c1b6a918602321421",
       "reader_lines": 11,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "ab58c161f29566200b9539b1bde1793b22021460f7c51c2cfe51d995f71003df",
+      "source_sha256": "a6ba8131db91816c5e88c9a97c1a184359d5d8ef9f3ad4e7df354911427707b2",
       "source_lines": 148,
-      "reader_sha256": "96438564b219581a5ec23e2557ff55d18fefea1c8b2ea840dc3140a298a3949e",
+      "reader_sha256": "1e750035d2bb7213fa8d39a55694fcc92a89f001540194ec965992587d0741af",
       "reader_lines": 150,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "f247ce207d7870da6f7d0de8ed57c7d409382c2b39f423e475250963e1a7b043",
+      "source_sha256": "b930d2860a2427f516cc7a918d49830d74ddf7d97d752b55eb34cc692c2f3b94",
       "source_lines": 418,
-      "reader_sha256": "801c553028386740d775f46ac3d8a3dda1155a090f9d835a52e78140fd15feb5",
+      "reader_sha256": "1a6a5835b8f6690bb54752d8312d326869127c8c5df194652ed84457322296b7",
       "reader_lines": 419,
       "summary": "standalone reader metadata export; reader prose normalized; claim counts taken from the audit receipt"
     },

@@ -1,4 +1,4 @@
-# Absence systems characterise Type 1 total colouring of near-complete bipartite graphs (Lean 4)
+# Total colouring of near-complete bipartite graphs (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
