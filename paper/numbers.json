@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "row_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "column_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "column_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "column_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cycle_balance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cycle_proper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "period_obstruction",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "word_length": {
+      "auxiliary": false,
+      "key": "word_length",
+      "note": "Alternating cycle word length",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    }
+  }
+}
