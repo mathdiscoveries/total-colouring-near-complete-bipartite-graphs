@@ -145,6 +145,11 @@ lake env lean AbsenceSystemsCharacteriseTypeTotalColouringNear/Verify.lean
 `Verify.lean` prints the axioms of library declarations, including the six compared theorems,
 `tripartiteTriangleDecomposition` and `BKLOT.cor16_ablp`.
 
+The recorded output of `Verify.lean` is `AbsenceSystemsCharacteriseTypeTotalColouringNear/axioms.out`. For
+`BKLOT.TInput.zv_ge` it lists `propext` and `Quot.sound`. The sealed kernel replay of this library, made
+separately for the companion paper, also lists `Classical.choice` for that theorem. Both sets lie within the
+three permitted axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 Companion page: https://mathdiscoveries.org/results/total-colouring-near-complete-bipartite-graphs
 
 Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.
